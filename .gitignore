@@ -1,0 +1,14 @@
+cat > .gitignore <<'EOF'
+# 构建产物
+build/
+*.exe
+
+# 备份/临时文件
+*.bak
+*.tmp
+*~
+
+
+# 个人草稿
+待定清单.md
+EOF

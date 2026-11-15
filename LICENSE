@@ -1,0 +1,157 @@
+cANSI —— 版权声明与许可协议
+cANSI — Copyright Notice and License
+
+版权所有 (C) 2026 Glasaos
+Copyright (C) 2026 Glasaos
+
+================================================================
+一、中文版（如有歧义，以本节为准）
+================================================================
+
+本协议适用于 cANSI 项目的全部源代码、头文件、示例程序、文档及其
+他随附文件（以下统称“本软件”）。
+
+【1】授权
+
+任何个人或组织，无论是否出于商业目的，均可免费、无限制地：
+  a) 使用本软件；
+  b) 复制、修改、合并本软件；
+  c) 发布、分发、再许可本软件；
+  d) 销售本软件或其衍生作品。
+
+上述授权永久有效、全球范围、免版税、不可撤销，无需事先申请或
+另行付费。
+
+【2】必须署名（本协议的核心条件）
+
+行使上述任何一项权利时，你必须在下列位置中至少一处，以清晰、
+醒目、不易被忽略的方式保留对原作者的署名：
+
+  a) 源代码文件头部注释；
+  b) 项目 README、文档或帮助信息；
+  c) 软件的“关于（About）”页面、启动画面或版权信息栏；
+  d) 随附的 LICENSE、NOTICE 或其他许可声明文件。
+
+署名内容至少应包含：
+
+  原作者：Glasaos
+  项目名称：cANSI
+  项目地址：<https://github.com/Glasaos/cANSI>
+
+同时，你不得删除、隐藏或篡改本软件中已有的版权声明、作者署名和
+本协议文本。
+
+【3】不得冒充
+
+你不得声称本软件的原始版本由你所写，也不得移除原作者署名后以
+自己的名义发布原始版本。对你所做的修改部分，你可以声明自己的
+权利；对未修改的部分，署名仍应归原作者。
+
+【4】免责声明
+
+本软件按“现状”提供，不附带任何明示或默示的担保，包括但不限于
+对适销性、特定用途适用性和不侵权的担保。在任何情况下，作者或
+版权持有人均不对因本软件或本软件的使用或其他交易而产生的任何
+索赔、损害或其他责任负责，无论该责任源于合同、侵权或其他原因。
+
+【5】协议终止
+
+违反本协议任一条款（尤其是第【2】条的署名要求）的，本条授权
+自动终止。停止侵权并恢复署名后，授权可自行恢复。
+
+【6】协议传递
+
+你分发本软件或其衍生作品时，必须附带本协议全文，或附带指向本
+协议的清晰链接，使接收方知悉同样的权利与义务。
+
+【7】关于本协议的取舍
+
+本协议以 MIT 许可证为基础，并增加了强制署名条款。如果你更希望
+使用标准许可证（便于被 SPDX、企业合规工具自动识别），可直接改用
+MIT 原文——MIT 本身就要求在所有副本中保留版权声明和许可声明，
+与第【2】条精神一致，只是没有明确列举署名位置。
+
+================================================================
+二、English Version
+================================================================
+
+This license applies to all source code, headers, example programs,
+documentation, and other files distributed with the cANSI project
+(collectively, "the Software").
+
+[1] Grant of Rights
+
+Permission is hereby granted, free of charge, to any person or
+organization obtaining a copy of the Software, to deal in the
+Software without restriction, including without limitation the rights
+to:
+
+  a) use the Software;
+  b) copy, modify, and merge the Software;
+  c) publish, distribute, and sublicense the Software;
+  d) sell copies of the Software and derivative works thereof;
+
+subject to the conditions below. This grant is perpetual, worldwide,
+royalty-free, and irrevocable. Commercial use is expressly permitted.
+
+[2] Attribution Requirement (the core condition)
+
+When exercising any of the rights above, you must retain a clear and
+conspicuous attribution to the original author in at least one of the
+following places:
+
+  a) the header comment of source files;
+  b) the project README, documentation, or help output;
+  c) an "About" screen, splash screen, or copyright notice of the
+     software;
+  d) the accompanying LICENSE, NOTICE, or other license statement.
+
+The attribution must include at least:
+
+  Author: Glasaos
+  Project: cANSI
+  URL: <https://github.com/Glasaos/cANSI>
+
+You must not remove, obscure, or alter any existing copyright notice,
+author attribution, or this license text contained in the Software.
+
+[3] No False Attribution
+
+You may not claim that you wrote the original version of the Software,
+nor remove the original author's attribution and redistribute the
+original version under your own name. You may claim rights in your own
+modifications; the unmodified portions remain attributed to the
+original author.
+
+[4] Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+[5] Termination
+
+Any violation of these terms, in particular the attribution
+requirement in Section [2], automatically terminates the permissions
+granted here. The permissions are reinstated once the violation is
+cured and attribution is restored.
+
+[6] License Propagation
+
+If you distribute the Software or derivative works, you must include a
+copy of this license, or a clear link to it, so that recipients are
+aware of the same rights and obligations.
+
+[7] Note on License Choice
+
+This license is based on the MIT License with an added mandatory
+attribution clause. If you prefer a standard license that is
+automatically recognized by SPDX and enterprise compliance scanners,
+you may use the plain MIT text instead — MIT already requires
+retaining the copyright and permission notice in all copies, which is
+consistent with Section [2], though it does not enumerate where the
+attribution must appear.
