@@ -5,7 +5,7 @@
 
 
 #include <windows.h>
-#include "../cWinIO.h"
+
 #include "../cANSI.h"
 
 
@@ -142,8 +142,6 @@ int main(void) {
             // 每80个字符换行 (80列终端)
             putchar(bufferIndex % 80 ? charBuffer[bufferIndex] : '\n');
 
-           
-         
             // 每次输出完数组内所有字符，稍微增加旋转角度，使球体缓慢旋转
 
         }
