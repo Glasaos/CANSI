@@ -3,6 +3,7 @@
 #if defined(_WIN32)
 #include <windows.h>
 
+//将终端的输入输出设置为CP_UTF8编码,仅win平台
 void setUTF(void) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
@@ -359,4 +360,3 @@ rgb_t hsv_to_rgb(int ih, int is, int iv) {
 
     return rgb;
 }
-//此处感谢百度百科HSV词条提供者阿布狂魔提供的示例代码
