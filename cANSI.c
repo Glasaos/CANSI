@@ -9,6 +9,7 @@ void setUTF(void) {
     SetConsoleCP(CP_UTF8);
 }
 
+//在 Windows 控制台上开启“ANSI 转义序列（VT100/VT220）支持
 int init_ansi_support(void) {
     static int initialized = 0;
     if (initialized) return 1;
