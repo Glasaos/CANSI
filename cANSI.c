@@ -1,7 +1,25 @@
 #include "cANSI.h"
 
 #if defined(_WIN32)
-#include <windows.h>
+//#include <windows.h>
+#include <wincon.h>
+//SetConsoleOutputCP
+//SetConsoleCP
+//ENABLE_VIRTUAL_TERMINAL_PROCESSING
+//GetConsoleMode
+//SetConsoleMode
+#include <winnls.h>
+//CP_UTF8
+#include <winnt.h>
+//HANDLE
+#include <processenv.h>
+//GetStdHandle
+#include <winbase.h>
+//STD_OUTPUT_HANDLE
+#include <minwindef.h>
+//DWORD
+#include <handleapi.h>
+//INVALID_HANDLE_VALUE
 
 //将终端的输入输出设置为CP_UTF8编码,仅win平台
 void setUTF(void) {
