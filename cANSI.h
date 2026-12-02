@@ -37,7 +37,7 @@ int init_ansi_support(void);
 #include <math.h>
 #include <string.h>
 #include <stdint.h>
-
+#include <assert.h>
 
 
 

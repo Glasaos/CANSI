@@ -239,10 +239,8 @@ ansi_12_t cursor_pos(int row, int col)
 /* 上移 n 行 */
 ansi_8_t cursor_up(int n)
 {
+    assert(n <= 0 || n > 999);
     ansi_8_t buf = { 0 };
-
-    if (n <= 0 || n > 999)
-        return buf;
 
     buf.str[0] = '\033';
     buf.str[1] = '[';
@@ -261,10 +259,8 @@ ansi_8_t cursor_up(int n)
 /* 下移 n 行 */
 ansi_8_t cursor_down(int n)
 {
+    assert(n <= 0 || n > 999);
     ansi_8_t buf = { 0 };
-
-    if (n <= 0 || n > 999)
-        return buf;
 
     buf.str[0] = '\033';
     buf.str[1] = '[';
@@ -283,10 +279,8 @@ ansi_8_t cursor_down(int n)
 /* 右移 n 列 */
 ansi_8_t cursor_forward(int n)
 {
+    assert(n <= 0 || n > 999);
     ansi_8_t buf = { 0 };
-
-    if (n <= 0 || n > 999)
-        return buf;
 
     buf.str[0] = '\033';
     buf.str[1] = '[';
@@ -306,10 +300,8 @@ ansi_8_t cursor_forward(int n)
 /* 左移 n 列 */
 ansi_8_t cursor_backward(int n)
 {
+    assert(n <= 0 || n > 999);
     ansi_8_t buf = { 0 };
-
-    if (n <= 0 || n > 999)
-        return buf;
 
     buf.str[0] = '\033';
     buf.str[1] = '[';
