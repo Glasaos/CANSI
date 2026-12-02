@@ -38,27 +38,27 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 
 ### 快速入门/ABC
 
-> 打开你的文本编辑器
-> 编写一个经典的Hello world！文件
-> 记得#include "cANSI.h"和<windows.h>
-> 在printf函数前调用init_ansi_support函数初始化,成功了函数会返回1，反之是0，所以记得判断布尔值
-> 如果返回0,试试使用第三方终端模拟器
-> 然后将经典的printf("Hello world!");改为printf("%sHello world%s",ST_RED,RESET_ALL);
-> 担心中文编码问题也可以顺便使用setUTF函数,加上printf("%s比赤色更鲜红的梦%s",ST_RED,RESET_ALL);验证
-> 编译的时候记得将cANSI.c编译为目标文件
-> 通过编译后你就会惊喜的发现,Hello world以前景色为红色的状态被打印了出来
-> 至此,你就完成了最简单的彩色终端程序的编写
-> 我(Glasaos)仍然建议你将README.md全部至少看一遍
+- 打开你的文本编辑器
+- 编写一个经典的Hello world！文件
+- 记得#include "cANSI.h"和<windows.h>
+- 在printf函数前调用init_ansi_support函数初始化,成功了函数会返回1，反之是0，所以记得判断布尔值
+- 如果返回0,试试使用第三方终端模拟器
+- 然后将经典的printf("Hello world!");改为printf("%sHello world%s",ST_RED,RESET_ALL);
+- 担心中文编码问题也可以顺便使用setUTF函数,加上printf("%s比赤色更鲜红的梦%s",ST_RED,RESET_ALL);验证
+- 编译的时候记得将cANSI.c编译为目标文件
+- 通过编译后你就会惊喜的发现,Hello world以前景色为红色的状态被打印了出来
+- 至此,你就完成了最简单的彩色终端程序的编写
+- 我(Glasaos)仍然建议你将README.md全部至少看一遍
 
 ### 演示快速部署/Building
 
-> 准备windows10/11的计算机
-> 准备好make,gcc
-> 在cmd或者powershell或者gitbash中，在Makefile文件的目录下运行以下命令
-> make
-> ./show.exe 即可运行演示程序(注意,在cmd中要使用.\show.exe,在gitbash中只能使用./show.exe,具体实现看情况)
-> make clean 可以清理编译产物
-> 未来可能会提供演示文件的二进制版本
+- 准备windows10/11的计算机
+- 准备好make,gcc
+- 在cmd或者powershell或者gitbash中，在Makefile文件的目录下运行以下命令
+- make
+- ./show.exe 即可运行演示程序(注意,在cmd中要使用.\show.exe,在gitbash中只能使用./show.exe,具体实现看情况)
+- make clean 可以清理编译产物
+- 未来可能会提供演示文件的二进制版本
 
 ### 代码拷贝出处/copying the source
 
