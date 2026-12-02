@@ -4,11 +4,11 @@ C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 
 ## 目录/Table of contents
 
-cANSI.h          接口：转义序列宏、函数声明、结构体
-cANSI.c          实现：初始化、256 色/RGB 生成、光标序列、HSV 转换
-examples/main.c  ASCII 甜甜圈演示（WASD 旋转、C 自动变色、Q 退出）
-Makefile         gcc + bash 构建脚本
-LICENSE          许可证（中英双语）
+- **cANSI.h**:接口：转义序列宏、函数声明、结构体
+- **cANSI.c**:实现：初始化、256 色/RGB 生成、光标序列、HSV 转换
+- **examples/main.c**:ASCII 甜甜圈演示（WASD 旋转、C 自动变色、Q 退出）
+- **Makefile**:gcc + bash 构建脚本
+- **LICENSE**:许可证（中英双语）
 
 ## 特性/Characteristics
 
@@ -40,7 +40,7 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 
 - 打开你的文本编辑器
 - 编写一个经典的Hello world！文件
-- 记得#include "cANSI.h"和<windows.h>
+- 记得#include cANSI.h和windows.h
 - 在printf函数前调用init_ansi_support函数初始化,成功了函数会返回1，反之是0，所以记得判断布尔值
 - 如果返回0,试试使用第三方终端模拟器
 - 然后将经典的printf("Hello world!");改为printf("%sHello world%s",ST_RED,RESET_ALL);
