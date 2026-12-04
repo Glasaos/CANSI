@@ -1,11 +1,21 @@
 /*
  * 编码: UTF-8 无 BOM（本文件含中文注释）
- *   - gcc / clang: 默认按 UTF-8 读取，无需额外参数
- *   - MSVC: 必须加 /utf-8，否则报 C4819 并可能误解码中文
- *   - 本项目不加 BOM: BOM 会污染 #include 链，部分工具处理不干净
+ * gcc / clang: 默认按 UTF-8 读取，无需额外参数
+ * MSVC: 必须加 /utf-8，否则报 C4819 并可能误解码中文
+ * 本项目不加 BOM: BOM 会污染 #include 链，部分工具处理不干净
  *
- *  (C) 2026 Glasaos
+ * Copyright (C) 2026 Glasaos
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License
+ * as published by the Free Software Foundation, either version 3
+ * of the License.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY.
+ * See the LICENSE file for details.
  */
+
 #ifndef CANSI_H
 #define CANSI_H
 

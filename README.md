@@ -1,5 +1,9 @@
 # cANSI
 
+Copyright © 2026 Glasaos
+This project is licensed under the GNU Affero General Public License v3.0.
+See [LICENSE](./LICENSE) for details.
+
 C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 
 ## 目录/Table of contents

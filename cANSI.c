@@ -1,7 +1,20 @@
+ /*
+ * Copyright (C) 2026 Glasaos
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License
+ * as published by the Free Software Foundation, either version 3
+ * of the License.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY.
+ * See the LICENSE file for details.
+ */
 #include "cANSI.h"
 
 #if defined(_WIN32)
-//#include <windows.h>
+#include <windows.h>
+/*
 #include <wincon.h>
 //SetConsoleOutputCP
 //SetConsoleCP
@@ -20,7 +33,7 @@
 //DWORD
 #include <handleapi.h>
 //INVALID_HANDLE_VALUE
-
+*/
 //将终端的输入输出设置为CP_UTF8编码,仅win平台
 void setUTF(void) {
     SetConsoleOutputCP(CP_UTF8);
