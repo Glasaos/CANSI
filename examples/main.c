@@ -11,6 +11,11 @@ int main(){
     }
     setUTF(); // 设置控制台为UTF-8编码
 #endif
+    fputs(RESET_ALL, stdout); // 重置颜色
+
+    fputs("Welcome to the cANSI,\n现在我们来演示本库的部分基础功能,\n包含了前景色,背景色和RGB真彩色,\n值得注意的是,本库使用了AGPL_v3许可证,\n更加详细的使用说明请参阅README.md\n", stdout);
+    fputs("按下enter键继续...", stdout);
+    getchar();
 
     fputs(CLEAR_ALL, stdout); 
     puts("\n前景色\n");
@@ -71,9 +76,6 @@ int main(){
     fputs(RESET_ALL, stdout); // 重置颜色
     fputs("按下enter键继续...", stdout);
     getchar();
-
-
-
     
     return EXIT_SUCCESS;
 }
