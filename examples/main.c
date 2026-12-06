@@ -3,9 +3,9 @@
 #include <stdbool.h>
 #include <string.h>
 
-
+#if defined(_WIN32)
 #include <windows.h>
-
+#endif
 #include "../cANSI.h"
 
 
@@ -13,7 +13,7 @@ int main(void);
 
 static _Bool win_coordinates_Change(void);
 
-typedef struct {
+typedef struct donut_data{
     float rotateX;
     float rotateY;
     int color;
@@ -21,9 +21,9 @@ typedef struct {
     _Bool change_Color;
     _Bool run;
 
-}User_Data;
+}data;
 
-User_Data user1 = {.rotateX = 0,
+data user1 = {.rotateX = 0,
                    .rotateY = 0,
                    .color = 0,
                    .change_Times = 0,
@@ -40,10 +40,12 @@ rgb_t rgb_c;
 
 
 int main(void) {
+#if defined(_WIN32)
     if (!init_ansi_support()) {
-        fprintf(stderr, "警告：无法启用 ANSI 支持，部分功能可能失效。\n");
+        MessageBox(NULL, TEXT("Warning! Your terminal doesn't support ANSI/VT100"), TEXT("Warning"), MB_OK | MB_ICONWARNING);
     }
     setUTF();
+#endif
     // 旋转角度
 
     // 球体参数角度
@@ -132,7 +134,8 @@ int main(void) {
             //if (user1.color > 100)user1.color = 0;
             user1.color  = user1.color %200;
 			int colorS = abs(user1.color-100);   
-            rgb_c = hsv_to_rgb(90,colorS,100);
+            hsv_t hsv = {90, colorS, 100}; // 色相固定为90度，饱和度根据color变化，亮度固定为100%
+            rgb_c = hsv_to_rgb(hsv);
             fputs(ST_RGB(rgb_c.r,rgb_c.g ,rgb_c.b ), stdout);
             fflush(stdout);
         }
@@ -188,3 +191,5 @@ static _Bool win_coordinates_Change(void) {
     if (user1.change_Color == true) user1.run = true;
     return true;
 }
+
+

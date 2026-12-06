@@ -12,7 +12,7 @@ C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 - **cANSI.c**:实现：初始化、256 色/RGB 生成、光标序列、HSV 转换
 - **examples/main.c**:ASCII 甜甜圈演示（WASD 旋转、C 自动变色、Q 退出）
 - **Makefile**:gcc + bash 构建脚本
-- **LICENSE**:许可证（中英双语）
+- **LICENSE**:许可证（中英双语）(其实还没做好,目前以英文版为标准)
 
 ## 特性/Characteristics
 

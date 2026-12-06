@@ -129,8 +129,11 @@ int init_ansi_support(void);
 #define CURSOR_SHOW         "\033[?25h"   // 显示光标
 
 /* ==================== 字符串拼接结构体类型定义 ==================== */
-struct ansi_8_t { char str[8]; };   
-typedef  struct ansi_8_t ansi_8_t;
+
+typedef struct{
+    char str[8]; 
+}ansi_8_t;
+
 /*                                                   *
  * cursor_up:光标上移                                 *
  * cursor_down:光标下移                               *
@@ -138,8 +141,10 @@ typedef  struct ansi_8_t ansi_8_t;
  * cursor_backward:光标左移                           *
  * 传入int需要在(0-999)                               *
  *                                                  */
-struct ansi_12_t { char str[12]; }; 
-typedef  struct ansi_12_t ansi_12_t;
+typedef struct{
+    char str[12]; 
+}ansi_12_t;
+
 /*                                                  *
  * fg_256:前景色,传入int需要在(0-255)                  *
  * bg_256:背景色,传入int需要在(0-255)                  *
@@ -147,8 +152,10 @@ typedef  struct ansi_12_t ansi_12_t;
  * 传入int row行, int col列                          *
  *                                                  */
 
-struct ansi_24_t { char str[24]; };         
-typedef  struct ansi_24_t ansi_24_t;
+typedef struct{
+    char str[24]; 
+}ansi_24_t;
+
 /*                                                  *
  * fg_rgb:前景RGB,传入int red,green,blue需要在(0-255) *
  * bg_rgb:背景RGB,传入int red,green,blue需要在(0-255) *
@@ -292,14 +299,20 @@ ansi_8_t cursor_backward(int n);
 
 /* ==================== HSV转RGB ==================== */
 
-typedef struct rgb_t {
-    int16_t r;
-    int16_t g;
-    int16_t b;
+typedef struct {
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
 }rgb_t;
 
-rgb_t hsv_to_rgb(int ih, int is, int iv);
-//in为0~360
+typedef struct {
+    uint16_t h;
+    uint16_t s;
+    uint16_t v;
+}hsv_t;
+
+rgb_t hsv_to_rgb(hsv_t hsv);
+//ih为0~360
 //is和iv为0~100
 
 #if defined(__cplusplus)

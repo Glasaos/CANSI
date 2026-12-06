@@ -1,4 +1,4 @@
- /*
+/*
  * Copyright (C) 2026 Glasaos
  *
  * This program is free software: you can redistribute it and/or modify
@@ -331,14 +331,14 @@ ansi_8_t cursor_backward(int n)
 
 /* ==================== HSV转RGB ==================== */
 
-rgb_t hsv_to_rgb(int ih, int is, int iv) {
+rgb_t hsv_to_rgb(hsv_t hsv) {
 
-    ih = ((ih % 360) + 360);
-    ih = ih % 360;
+    hsv.h = ((hsv.h % 360) + 360);
+    hsv.h = hsv.h % 360;
 
-    double h = (double)ih;
-    double s = (double)(is) / 100.0;
-    double v = (double)(iv) / 100.0;
+    double h = (double)(hsv.h);
+    double s = (double)(hsv.s) / 100.0;
+    double v = (double)(hsv.v) / 100.0;
     double c = v * s;
     double x = c * (1 - fabs(fmod(h / 60.0, 2.0) - 1.0));
 
@@ -378,9 +378,9 @@ rgb_t hsv_to_rgb(int ih, int is, int iv) {
         b = x;
     }
    double m = v - c;
-    rgb.r = (int16_t)((r + m) * 255.0);
-    rgb.g = (int16_t)((g + m) * 255.0);
-    rgb.b = (int16_t)((b + m) * 255.0);
+    rgb.r = (uint8_t)((r + m) * 255.0);
+    rgb.g = (uint8_t)((g + m) * 255.0);
+    rgb.b = (uint8_t)((b + m) * 255.0);
 
     return rgb;
 }
