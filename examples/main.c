@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <string.h>
 
+#include "non_block_input.h"
+
 #if defined(_WIN32)
 #include <windows.h>
 #endif
@@ -11,25 +13,9 @@
 
 int main(void);
 
-static _Bool win_coordinates_Change(void);
 
-typedef struct donut_data{
-    float rotateX;
-    float rotateY;
-    int color;
-    int change_Times;
-    _Bool change_Color;
-    _Bool run;
 
-}data;
 
-data user1 = {.rotateX = 0,
-                   .rotateY = 0,
-                   .color = 0,
-                   .change_Times = 0,
-                   .change_Color = true,
-                   .run = true
-};
 
 rgb_t rgb_c;
 
@@ -40,6 +26,13 @@ rgb_t rgb_c;
 
 
 int main(void) {
+    data user1 = {.rotateX = 0,
+                   .rotateY = 0,
+                   .color = 0,
+                   .change_Times = 0,
+                   .change_Color = true,
+                   .run = true
+};
 #if defined(_WIN32)
     if (!init_ansi_support()) {
         MessageBox(NULL, TEXT("Warning! Your terminal doesn't support ANSI/VT100"), TEXT("Warning"), MB_OK | MB_ICONWARNING);
@@ -150,46 +143,20 @@ int main(void) {
         }
         
         Sleep(32);
-        if (!win_coordinates_Change()) {
+        if (!non_blocking_control(&user1)) {
             fputs(RESET_ALL, stdout);
             fflush(stdout);
             return EXIT_SUCCESS;
         }
         while (!user1.run){
             Sleep(100);
-            win_coordinates_Change();
+            non_blocking_control(&user1);
 		}
     }
 
     fputs(RESET_ALL,stdout);
     fflush(stdout);
     return EXIT_SUCCESS;
-}
-
-
-
-// 处理用户输入
-static _Bool win_coordinates_Change(void) {
-    static int counter = 0;
-    static short prevC = 0; // 上一帧 C 键状态
-    counter++;
-    if (counter < 2) return true;  // 每2帧处理一次（可调整）
-
-    counter = 0;
-
-    if (GetAsyncKeyState('Q') & 0x8000) { user1.run = true; return false; }
-    if (GetAsyncKeyState('W') & 0x8000) { user1.run = true; user1.rotateX += 0.4f; }
-    else if (GetAsyncKeyState('A') & 0x8000) { user1.run = true; user1.rotateY += 0.4f;}
-    else if (GetAsyncKeyState('S') & 0x8000) { user1.run = true; user1.rotateX -= 0.4f; }
-    else if (GetAsyncKeyState('D') & 0x8000) { user1.run = true; user1.rotateY -= 0.4f; }
-    else user1.run = false;
-    short curC = (GetAsyncKeyState('C') & 0x8000) ? 1 : 0;
-    if (curC && !prevC) { // 仅在按下边沿时切换
-        user1.change_Color = !user1.change_Color;
-    }
-    prevC = curC;
-    if (user1.change_Color == true) user1.run = true;
-    return true;
 }
 
 

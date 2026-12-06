@@ -4,13 +4,12 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdint.h>
-#include <assert.h>
 #include <conio.h>
 
-#define UP 183
-#define DOWN 184
-#define LEFT 185
-#define RIGHT 186
+#define UP 72
+#define DOWN 80
+#define LEFT 75
+#define RIGHT 77
 
 typedef struct {
     float rotateX;
@@ -24,25 +23,30 @@ typedef struct {
 
 _Bool non_blocking_control(data *user1) {
     // 设置控制台输入模式为非阻塞
-    char ch = '/0';
+    assert(user1 != NULL);
+    char ch = 0;
     if (_kbhit()) {
         ch = _getch();
         if (ch == ESC ) {
             return 0; 
         }
-        else if (ch == UP ) {
-            user1->rotateX += 0.4f;
-        }
-        else if (ch == LEFT ) {
-            user1->rotateY += 0.4f;
-        }
-        else if (ch == DOWN ) {
-            user1->rotateX -= 0.4f;
-        }
-        else if (ch == RIGHT ) {
-            user1->rotateY -= 
-            0.4f;
-        }
+        if(((ch == (char)(0))||ch == (char)(0xF0)) ) { // 检测到方向键
+            char code = _getch();
+            switch (code) {
+                case UP:
+                    user1->rotateX += 0.4f;
+                    break;
+                case LEFT:
+                    user1->rotateY += 0.4f;
+                    break;
+                case DOWN:
+                    user1->rotateX -= 0.4f;
+                    break;
+                case RIGHT:
+                    user1->rotateY -= 0.4f;
+                    break;
+            }
+    }
         else if (ch == 'c' || ch == 'C') {
             user1->change_Color = !user1->change_Color; // 切换颜色变化开关
         }
