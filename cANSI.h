@@ -23,7 +23,7 @@
 extern "C" {
 #endif
 
-    /* ==================== Windows 兼容性支持 ==================== */
+/* ==================== Windows 兼容性支持 ==================== */
 #if defined(_WIN32)
 #include <windows.h>
 /**
@@ -134,32 +134,32 @@ typedef struct{
     char str[8]; 
 }ansi_8_t;
 
-/*                                                   *
- * cursor_up:光标上移                                 *
- * cursor_down:光标下移                               *
- * cursor_forward:光标右移                            *
- * cursor_backward:光标左移                           *
- * 传入int需要在(0-999)                               *
- *                                                  */
+/*                                                   
+ * cursor_up:光标上移                                
+ * cursor_down:光标下移                               
+ * cursor_forward:光标右移                            
+ * cursor_backward:光标左移                           
+ * 传入int需要在(0-999)                               
+ */                                          
 typedef struct{
     char str[12]; 
 }ansi_12_t;
 
-/*                                                  *
- * fg_256:前景色,传入int需要在(0-255)                  *
- * bg_256:背景色,传入int需要在(0-255)                  *
- * cursor_pos:移动到指定行列                          *
- * 传入int row行, int col列                          *
- *                                                  */
-
+/*                                                  
+ * fg_256:前景色,传入int需要在(0-255)                  
+ * bg_256:背景色,传入int需要在(0-255)                  
+ * cursor_pos:移动到指定行列                          
+ * 传入int row行, int col列                          
+ *                                                  
+ */
 typedef struct{
     char str[24]; 
 }ansi_24_t;
 
-/*                                                  *
- * fg_rgb:前景RGB,传入int red,green,blue需要在(0-255) *
- * bg_rgb:背景RGB,传入int red,green,blue需要在(0-255) *
- *                                                  */
+/*                                                  
+ * fg_rgb:前景RGB,传入int red,green,blue需要在(0-255) 
+ * bg_rgb:背景RGB,传入int red,green,blue需要在(0-255)                                                 
+ */
 
  /* 前景 256 色 */
 ansi_12_t fg_256(int color);
