@@ -3,6 +3,10 @@
 #include <stdint.h>
 #include "../cANSI.h"
 
+static void  fg_256_show(void);
+static void bg_256_show(void);
+static void fg_rgb_show(void);
+static void colorful_show(void);
 int main(){
 #if defined(_WIN32)
     if (!init_ansi_support()) {
@@ -12,32 +16,54 @@ int main(){
     setUTF(); // 设置控制台为UTF-8编码
 #endif
     fputs(RESET_ALL, stdout); // 重置颜色
-
+    fputs(CLEAR_ALL, stdout); 
+    fputs(CURSOR_HOME,stdout);
     fputs("Welcome to the cANSI,\n现在我们来演示本库的部分基础功能,\n包含了前景色,背景色和RGB真彩色,\n值得注意的是,本库使用了AGPL_v3许可证,\n更加详细的使用说明请参阅README.md\n", stdout);
     fputs("按下enter键继续...", stdout);
     getchar();
-
     fputs(CLEAR_ALL, stdout); 
-    puts("\n前景色\n");
-    for(uint8_t i = 0; i < 0xFF; ++i){
-        
-        printf("%s%3d ", FG_256(i), i);
 
-        if((i + 1) % 0x10 == 0) putchar('\n');
-        //边界检查
-        if(i == 0xFE){
-            ++i;
-            printf("%s%3d ", FG_256(i), i);
-            putchar('\n');
-            break;
-        }
-    }
-    fputs(RESET_ALL, stdout); // 重置颜色
+    fputs(CURSOR_HOME,stdout);
+    fg_256_show();
     fputs("按下enter键继续...", stdout); 
-    getchar(); 
-    
-    
+    getchar();   
     fputs(CLEAR_ALL, stdout); 
+    fputs(CURSOR_HOME,stdout);
+    bg_256_show();
+    fputs("按下enter键继续...", stdout);
+    getchar();
+    fputs(CLEAR_ALL, stdout);
+
+    fputs(CURSOR_HOME,stdout);
+    fg_rgb_show();
+    fputs("Warning! Photosensitive epilepsy patients, please do not watch. You can press q\\Q then enter or ctrl c to exit.\n警告!光敏性癫痫患者请勿观看,可以按下q\\Q然后enter或者ctrl+c退出!\n按下enter键继续...", stdout);
+    getchar();
+    fputs(CLEAR_ALL,stdout);
+    colorful_show();
+    fputs(CLEAR_ALL,stdout);
+    return EXIT_SUCCESS;
+}
+
+static void fg_256_show(void){
+        puts("\n前景色\n");
+        for(uint8_t i = 0; i < 0xFF; ++i){
+        
+            printf("%s%3d ", FG_256(i), i);
+
+            if((i + 1) % 0x10 == 0) putchar('\n');
+        //边界检查
+            if(i == 0xFE){
+                ++i;
+                printf("%s%3d ", FG_256(i), i);
+                putchar('\n');
+                break;
+            }
+        }
+        fputs(RESET_ALL, stdout); // 重置颜色
+
+}
+
+static void bg_256_show(void){
     puts("\n背景色\n");
 
     for(uint8_t i = 0; i < 0xFF; ++i){
@@ -59,23 +85,52 @@ int main(){
 
     }
     fputs(RESET_ALL, stdout); // 重置颜色
-    fputs("按下enter键继续...", stdout);
-    getchar();
-    fputs(CLEAR_ALL, stdout);
+}
 
+static void fg_rgb_show(void){
     puts("\n\nRGB真彩色,配合hsv_to_rgb\n");
     hsv_t hsv = {0, 100, 100}; // 初始HSV值
     rgb_t rgb = {0, 0, 0}; // 初始RGB值
     for (uint16_t i = 0; i < 360;++i) {
         hsv.h = i; // 仅改变色相，饱和度和明度保持不变
         rgb = hsv_to_rgb(hsv); // 将HSV转换为RGB
-        printf("%s%3d ", fg_rgb(rgb.r, rgb.g, rgb.b).str,i);
+        printf("%s%3d ", fg_rgb(rgb).str,i);
         if((i + 1) % 10 == 0) putchar('\n');
         
     }
     fputs(RESET_ALL, stdout); // 重置颜色
-    fputs("按下enter键继续...", stdout);
-    getchar();
-    
-    return EXIT_SUCCESS;
 }
+
+#define HEIGHT  50
+#define WIDTH   100
+#define FULL_BLOCK "\u2588"
+#include <time.h>
+static void colorful_show(void){
+    hsv_t hsv = {0,0,100};
+    rgb_t rgb = {0,0,0};
+
+    fputs(CURSOR_HOME,stdout);
+    fputs(CURSOR_SAVE,stdout);
+    fputs(CURSOR_HIDE,stdout);
+    for(int i = 0;i <360;++i){
+        for(int j = 0;j<(HEIGHT);++j){
+            for(int k = 0;k<(WIDTH);++k){
+                rgb = hsv_to_rgb(hsv);
+                fputs(ST_RGB(rgb.r,rgb.g,rgb.b),stdout);
+                fputs(FULL_BLOCK,stdout);
+                ++hsv.s; 
+            }
+            hsv.s = 0;
+            hsv.v-=2;            
+            putchar('\n');
+        }
+        hsv.s = 0;
+        hsv.v = 100;
+        ++hsv.h;
+        fputs(CURSOR_RESTORE,stdout);
+        fflush(stdout);
+        Sleep(100);
+    }
+    fputs(RESET_ALL, stdout); // 重置颜色
+
+}   

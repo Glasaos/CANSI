@@ -161,6 +161,19 @@ typedef struct{
  * bg_rgb:背景RGB,传入int red,green,blue需要在(0-255)                                                 
  */
 
+typedef struct {
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+}rgb_t;
+
+typedef struct {
+    uint16_t h;
+    uint16_t s;
+    uint16_t v;
+}hsv_t;
+
+
  /* 前景 256 色 */
 ansi_12_t fg_256(int color);
 
@@ -170,10 +183,10 @@ ansi_12_t bg_256(int color);
 /* ==================== RGB 真彩色 ==================== */
 
 /* 前景 RGB */
-ansi_24_t fg_rgb(int red, int green, int blue);
+ansi_24_t fg_rgb(rgb_t rgb);
 
 /* 背景 RGB */
-ansi_24_t bg_rgb(int red, int green, int blue);
+ansi_24_t bg_rgb(rgb_t rgb);
 
 
 /* ==================== 光标控制 ==================== */
@@ -298,18 +311,6 @@ ansi_8_t cursor_backward(int n);
 //TODO:可能未来的拓展
 
 /* ==================== HSV转RGB ==================== */
-
-typedef struct {
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
-}rgb_t;
-
-typedef struct {
-    uint16_t h;
-    uint16_t s;
-    uint16_t v;
-}hsv_t;
 
 rgb_t hsv_to_rgb(hsv_t hsv);
 //ih为0~360

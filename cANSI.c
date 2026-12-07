@@ -123,8 +123,12 @@ ansi_12_t bg_256(int color)
 /* ==================== RGB 真彩色 ==================== */
 
 /* 前景 RGB */
-ansi_24_t fg_rgb(int red, int green, int blue)
+ansi_24_t fg_rgb(rgb_t rgb)
 {
+    int red = (int)(rgb.r);
+    int green = (int)(rgb.g);
+    int blue = (int)(rgb.b);
+
     if (red > 255)
         red = 255;
     else if (red < 0)
@@ -173,8 +177,12 @@ ansi_24_t fg_rgb(int red, int green, int blue)
 }
 
 /* 背景 RGB */
-ansi_24_t bg_rgb(int red, int green, int blue)
+ansi_24_t bg_rgb(rgb_t rgb)
 {
+    int red = (int)(rgb.r);
+    int green = (int)(rgb.g);
+    int blue = (int)(rgb.b);
+
     if (red > 255)
         red = 255;
     else if (red < 0)
