@@ -22,8 +22,15 @@ int main(){
     fputs("按下enter键继续...", stdout);
     getchar();
     fputs(CLEAR_ALL, stdout); 
+    fputs(CURSOR_HOME, stdout);
 
+    fputs("推荐全屏使用,否则可能会出现显示不全的情况\n", stdout);
+    fputs("按下enter键继续...", stdout);
+    getchar();
+    fputs(CLEAR_ALL, stdout);
     fputs(CURSOR_HOME,stdout);
+    
+
     fg_256_show();
     fputs("按下enter键继续...", stdout); 
     getchar();   
@@ -49,7 +56,7 @@ int main(){
 }
 
 static void fg_256_show(void){
-        puts("\n前景色\n");
+        fputs("\n前景色\n", stdout);
         for(uint8_t i = 0; i < 0xFF; ++i){
         
             printf("%s%3d ", FG_256(i), i);
@@ -68,7 +75,7 @@ static void fg_256_show(void){
 }
 
 static void bg_256_show(void){
-    puts("\n背景色\n");
+    fputs("\n背景色\n",stdout);
 
     for(uint8_t i = 0; i < 0xFF; ++i){
         
