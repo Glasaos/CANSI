@@ -108,7 +108,7 @@ static void fg_rgb_show(void){
 #define HEIGHT  50
 #define WIDTH   100
 #define FULL_BLOCK "\u2588"
-#include <time.h>
+#include <unistd.h>
 static void colorful_show(void){
     hsv_t hsv = {0,0,100};
     rgb_t rgb = {0,0,0};
@@ -133,7 +133,7 @@ static void colorful_show(void){
         ++hsv.h;
         fputs(CURSOR_RESTORE,stdout);
         fflush(stdout);
-        Sleep(100);
+        usleep(100000);
     }
     fputs(RESET_ALL, stdout); // 重置颜色
 
