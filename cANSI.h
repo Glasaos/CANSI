@@ -236,8 +236,8 @@ ansi_8_t cursor_backward(int n);
     })
 
 /* ==================== RGB 真彩色支持（复合字面量，每个分量固定三位） ==================== */
-/* 前景RGB真彩色，例如：printf("%sHello", ST_RGB(255,128,0)); */
-#define ST_RGB(red, green, blue) \
+/* 前景RGB真彩色，例如：printf("%sHello", FG_RGB(255,128,0)); */
+#define FG_RGB(red, green, blue) \
     ((const char[24]){ \
         '\033', '[', '3', '8', ';', '2', ';', \
         _DIGIT_100(red), _DIGIT_10(red), _DIGIT_1(red), ';', \

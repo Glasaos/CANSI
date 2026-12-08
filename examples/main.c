@@ -7,6 +7,7 @@ static void  fg_256_show(void);
 static void bg_256_show(void);
 static void fg_rgb_show(void);
 static void colorful_show(void);
+
 int main(){
 #if defined(_WIN32)
     if (!init_ansi_support()) {
@@ -115,10 +116,13 @@ static void fg_rgb_show(void){
 #define HEIGHT  50
 #define WIDTH   100
 #define FULL_BLOCK "\u2588"
+#define UPPER_HALF_BLOCK "\u2580"
+
 #include <unistd.h>
 static void colorful_show(void){
     hsv_t hsv = {0,0,100};
-    rgb_t rgb = {0,0,0};
+    rgb_t rgb_st = {0,0,0};
+    rgb_t rgb_bg = {0,0,0};
 
     fputs(CURSOR_HOME,stdout);
     fputs(CURSOR_SAVE,stdout);
@@ -126,9 +130,13 @@ static void colorful_show(void){
     for(int i = 0;i <360;++i){
         for(int j = 0;j<(HEIGHT);++j){
             for(int k = 0;k<(WIDTH);++k){
-                rgb = hsv_to_rgb(hsv);
-                fputs(ST_RGB(rgb.r,rgb.g,rgb.b),stdout);
-                fputs(FULL_BLOCK,stdout);
+                rgb_st = hsv_to_rgb(hsv); 
+                --hsv.v;
+                rgb_bg = hsv_to_rgb(hsv);               
+                fputs(fg_rgb(rgb_st).str,stdout);
+                fputs(bg_rgb(rgb_bg).str,stdout);
+                ++hsv.v;
+                fputs(UPPER_HALF_BLOCK,stdout);
                 ++hsv.s; 
             }
             hsv.s = 0;
