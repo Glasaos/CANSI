@@ -12,21 +12,22 @@
 
 CC				= gcc
 lib				= cANSI.h
-CFLAGS			= -Wall -Wextra -O2 -std=iso9899:1999 -pedantic-errors
-DEBUG_CFLAGS	= -O0 -ggdb -Wall -pedantic-errors -std=iso9899:1999
+CFLAGS			= -Wall -Wextra -O2 -std=iso9899:1999 -pedantic-errors -D_DEFAULT_SOURCE
+DEBUG_CFLAGS	= -O0 -ggdb -Wall -pedantic-errors -std=iso9899:1999 -D_DEFAULT_SOURCE
 BUILD			= build
 EXAMPLES		= examples
 
-show.exe:$(BUILD)/cANSI.o $(BUILD)/main.o 
-	$(CC) $(CFLAGS) $(BUILD)/main.o $(BUILD)/cANSI.o -o show.exe
+show:$(BUILD)/cANSI.o $(BUILD)/main.o 
+	$(CC) $(CFLAGS) $(BUILD)/main.o $(BUILD)/cANSI.o -lm -o show
 $(BUILD)/cANSI.o:cANSI.c cANSI.h | build
 	$(CC) -c $(CFLAGS) cANSI.c -o $(BUILD)/cANSI.o
 $(BUILD)/main.o:$(EXAMPLES)/main.c cANSI.h | build
 	$(CC) -c $(CFLAGS) $(EXAMPLES)/main.c -o $(BUILD)/main.o
 
+
 build:
-	@cmd //c "if not exist $(BUILD) mkdir $(BUILD)"
+	@if [ ! -d "$(BUILD)" ]; then mkdir -p "$(BUILD)"; fi
 
 clean:
-	-cmd //c "if exist show.exe del /F /Q show.exe"
-	-cmd //c "if exist $(BUILD) rd /S /Q $(BUILD)"
+	-@if [ -f show.exe ]; then rm -f show.exe; fi
+	-@if [ -d "$(BUILD)" ]; then rm -rf "$(BUILD)"; fi
