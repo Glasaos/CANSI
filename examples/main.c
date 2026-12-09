@@ -46,6 +46,7 @@ int main(){
     fputs(CURSOR_HOME,stdout);
     fg_rgb_show();
     fputs("Warning! Photosensitive epilepsy patients, please do not watch. You can press q\\Q then enter or ctrl c to exit.\n警告!光敏性癫痫患者请勿观看,可以按下q\\Q然后enter或者ctrl+c退出!\n按下enter键继续...", stdout);
+    fputs("如果画面出现闪烁,请尝试提高分辨率,减小字体大小等操作.",stdout);
     char ch = getchar();
     if(ch == 'q' || ch == 'Q'){
         fputs(CLEAR_ALL, stdout);
