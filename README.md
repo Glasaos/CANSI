@@ -58,6 +58,7 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 
 ### 演示快速部署/Building
 
+- 以Windows64位操作系统为例
 - 准备windows10/11的计算机
 - 准备好make,gcc
 - 在cmd或者powershell或者gitbash中，在Makefile文件的目录下运行以下命令
