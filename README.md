@@ -72,7 +72,7 @@ cANSI中的函数几乎没有第三方库的依赖(除了Windows.h)，你可以�
 
 #### Makefile
 
-**NOTE:** 该方案目前仅支持Windows平台
+**NOTE:** 该方案目前仅完全支持Windows平台，其他Linux操作系统可尝试，目前在Debian13xfce跑通
 
 ### Data Structure
 
