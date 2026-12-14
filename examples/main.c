@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "../cANSI.h"
 
+
 static void  fg_256_show(void);
 static void bg_256_show(void);
 static void fg_rgb_show(void);
@@ -155,3 +156,4 @@ static void colorful_show(void){
     fputs(RESET_ALL, stdout); // 重置颜色
 
 }   
+
