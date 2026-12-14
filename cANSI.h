@@ -173,6 +173,11 @@ typedef struct {
     uint16_t v;
 }hsv_t;
 
+typedef struct {
+    int8_t l;
+    int8_t a;
+    int8_t b;
+}lab_t;
 
  /* 前景 256 色 */
 ansi_12_t fg_256(int color);
@@ -313,6 +318,11 @@ ansi_8_t cursor_backward(int n);
 /* ==================== HSV转RGB ==================== */
 
 rgb_t hsv_to_rgb(hsv_t hsv);
+//ih为0~360
+//is和iv为0~100
+
+/* ==================== RGB转HSV ==================== */
+hsv_t rgb_to_hsv(rgb_t rgb);
 //ih为0~360
 //is和iv为0~100
 

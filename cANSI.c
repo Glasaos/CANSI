@@ -392,3 +392,38 @@ rgb_t hsv_to_rgb(hsv_t hsv) {
 
     return rgb;
 }
+
+hsv_t rgb_to_hsv(rgb_t rgb) {
+    double dr = (double)(rgb.r) / 255.0;
+    double dg = (double)(rgb.g) / 255.0;    
+    double db = (double)(rgb.b) / 255.0;
+
+    double max = fmax(dr, fmax(dg, db));
+    double min = fmin(dr, fmin(dg, db));
+    double delta = max - min;
+
+    hsv_t hsv;
+    hsv.v = (uint16_t)(max * 100);
+
+    if(delta == 0){
+        hsv.h = 0;
+        hsv.s = 0;
+        } 
+    else{
+        hsv.s = (uint16_t)((delta / max) * 100);
+
+        if(max == dr)hsv.h = (uint16_t)(60 * fmod(((dg - db) / delta), 6));
+        else if(max == dg)hsv.h = (uint16_t)(60 * (((db - dr) / delta) + 2));
+        else hsv.h = (uint16_t)(60 * (((dr - dg) / delta) + 4));
+        }
+        
+    return hsv;
+
+
+
+}
+rgb_t lab_to_rgb(lab_t lab) {
+    rgb_t rgb;
+
+    return rgb;
+}
