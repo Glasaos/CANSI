@@ -58,6 +58,7 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 
 ### 演示快速部署/Building
 
+- 以Windows64位操作系统为例
 - 准备windows10/11的计算机
 - 准备好make,gcc
 - 在cmd或者powershell或者gitbash中，在Makefile文件的目录下运行以下命令
@@ -72,7 +73,7 @@ cANSI中的函数几乎没有第三方库的依赖(除了Windows.h)，你可以�
 
 #### Makefile
 
-**NOTE:** 该方案目前仅支持Windows平台
+**NOTE:** 该方案目前仅完全支持Windows平台，其他Linux操作系统可尝试，目前在Debian13xfce跑通
 
 ### Data Structure
 
