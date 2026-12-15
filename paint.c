@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 typedef struct{//存像素
-    rgb_t rgb;
+    srgb_t rgb;
     char the_char[4];//记住,最后一个是\0
     map_t *map;
     int x;
@@ -15,7 +15,7 @@ typedef struct{//存像素
 typedef struct{
     int h;
     int w;
-    rgb_t *matrix;
+    srgb_t *matrix;
 }map_t;
 
 map_t* new_map(int h,int w){//创建新的画布
@@ -27,8 +27,8 @@ map_t* new_map(int h,int w){//创建新的画布
         fputs("Error:Mamory allocatipn failed.",stderr);
         return NULL;
     }
-    rgb_t *matrix = NULL;
-    matrix = malloc(sizeof(rgb_t*)*h*w);
+    srgb_t *matrix = NULL;
+    matrix = malloc(sizeof(srgb_t*)*h*w);
     if(matrix == NULL){
         fputs("Error:Mamory allocatipn failed.",stderr);
         free(the_map);
@@ -60,6 +60,14 @@ _Bool write_in_map(pixel_t *the_pixel,map_t *the_map){//将像素写入map
     assert(the_pixel->map == the_map);
     if(the_pixel == -1)return 0;
     *((the_map->matrix)+(the_pixel->num)) = the_pixel->rgb;
+    return 1;
+}
+
+_Bool fill_map(map_t *the_map,srgb_t color){//将整个图片填满这个颜色
+    assert(the_map != NULL);
+    for(int i = 0;i < ((the_map->h)*(the_map->w));++i){
+        *((the_map->matrix)+i) = color;
+    }
     return 1;
 
 }

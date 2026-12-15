@@ -105,7 +105,7 @@ static void bg_256_show(void){
 static void fg_rgb_show(void){
     puts("\n\nRGB真彩色,配合hsv_to_rgb\n");
     hsv_t hsv = {0, 100, 100}; // 初始HSV值
-    rgb_t rgb = {0, 0, 0}; // 初始RGB值
+    srgb_t rgb = {0, 0, 0}; // 初始RGB值
     for (uint16_t i = 0; i < 360;++i) {
         hsv.h = i; // 仅改变色相，饱和度和明度保持不变
         rgb = hsv_to_rgb(hsv); // 将HSV转换为RGB
@@ -124,8 +124,8 @@ static void fg_rgb_show(void){
 #include <unistd.h>
 static void colorful_show(void){
     hsv_t hsv = {0,0,100};
-    rgb_t rgb_st = {0,0,0};
-    rgb_t rgb_bg = {0,0,0};
+    srgb_t rgb_st = {0,0,0};
+    srgb_t rgb_bg = {0,0,0};
 
     fputs(CURSOR_HOME,stdout);
     fputs(CURSOR_SAVE,stdout);

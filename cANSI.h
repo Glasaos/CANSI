@@ -159,14 +159,24 @@ typedef struct{
 /*                                                  
  * fg_rgb:前景RGB,传入int red,green,blue需要在(0-255) 
  * bg_rgb:背景RGB,传入int red,green,blue需要在(0-255)                                                 
+ *
  */
 
+//最常用的rgb颜色编码,IEC 61966-2-1:1999规范
 typedef struct {
     uint8_t r;
     uint8_t g;
     uint8_t b;
-}rgb_t;
+}srgb_t;
 
+//线性RGB颜色空间结构体
+typedef struct {
+    double r;
+    double g;
+    double b;
+}linrgb_t;
+
+//HSV颜色空间结构体
 typedef struct {
     uint16_t h;
     uint16_t s;
@@ -174,10 +184,32 @@ typedef struct {
 }hsv_t;
 
 typedef struct {
+    uint16_t h;
+    uint16_t s;
+    uint16_t v;
+}hsb_t;
+
+typedef hsb_t hsv_t;
+
+typedef struct {
+    double h;
+    double s;
+    double l;
+}hsl_t;
+
+typedef struct {
+    double x;
+    double y;
+    double z;
+}xyz_t;
+
+// CIE 1931 XYZ颜色空间结构体
+typedef struct {
     int8_t l;
     int8_t a;
     int8_t b;
 }lab_t;
+
 
  /* 前景 256 色 */
 ansi_12_t fg_256(int color);
@@ -188,10 +220,10 @@ ansi_12_t bg_256(int color);
 /* ==================== RGB 真彩色 ==================== */
 
 /* 前景 RGB */
-ansi_24_t fg_rgb(rgb_t rgb);
+ansi_24_t fg_rgb(srgb_t rgb);
 
 /* 背景 RGB */
-ansi_24_t bg_rgb(rgb_t rgb);
+ansi_24_t bg_rgb(srgb_t rgb);
 
 
 /* ==================== 光标控制 ==================== */
@@ -315,16 +347,25 @@ ansi_8_t cursor_backward(int n);
 #define ENQ 5   //询问
 //TODO:可能未来的拓展
 
-/* ==================== HSV转RGB ==================== */
+/* ==================== HSV(HSB)转sRGB ==================== */
 
-rgb_t hsv_to_rgb(hsv_t hsv);
+srgb_t hsv_to_rgb(hsv_t hsv);
 //ih为0~360
 //is和iv为0~100
+srgb_t hsb_to_rgb(hsb_t hsb);
 
-/* ==================== RGB转HSV ==================== */
-hsv_t rgb_to_hsv(rgb_t rgb);
+/* ==================== sRGB转HSV(HSB) ==================== */
+hsv_t rgb_to_hsv(srgb_t rgb);
 //ih为0~360
 //is和iv为0~100
+hsb_t rgb_to_hsb(srgb_t rgb);
+
+/* ==================== sRGB转linRBG ==================== */
+void srgb_to_linrgb(srgb_t srgb, linrgb_t *linrgb);
+//linrgb的rgb的定义域为0~1,double类型
+
+/* ==================== linRGB转xyz ==================== */
+void linrgb_to_xyz(linrgb_t *linrgb,xyz_t *xyz);
 
 #if defined(__cplusplus)
 }

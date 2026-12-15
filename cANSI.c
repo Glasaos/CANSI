@@ -14,26 +14,7 @@
 
 #if defined(_WIN32)
 #include <windows.h>
-/*
-#include <wincon.h>
-//SetConsoleOutputCP
-//SetConsoleCP
-//ENABLE_VIRTUAL_TERMINAL_PROCESSING
-//GetConsoleMode
-//SetConsoleMode
-#include <winnls.h>
-//CP_UTF8
-#include <winnt.h>
-//HANDLE
-#include <processenv.h>
-//GetStdHandle
-#include <winbase.h>
-//STD_OUTPUT_HANDLE
-#include <minwindef.h>
-//DWORD
-#include <handleapi.h>
-//INVALID_HANDLE_VALUE
-*/
+
 //将终端的输入输出设置为CP_UTF8编码,仅win平台
 void setUTF(void) {
     SetConsoleOutputCP(CP_UTF8);
@@ -123,7 +104,7 @@ ansi_12_t bg_256(int color)
 /* ==================== RGB 真彩色 ==================== */
 
 /* 前景 RGB */
-ansi_24_t fg_rgb(rgb_t rgb)
+ansi_24_t fg_rgb(srgb_t rgb)
 {
     int red = (int)(rgb.r);
     int green = (int)(rgb.g);
@@ -177,7 +158,7 @@ ansi_24_t fg_rgb(rgb_t rgb)
 }
 
 /* 背景 RGB */
-ansi_24_t bg_rgb(rgb_t rgb)
+ansi_24_t bg_rgb(srgb_t rgb)
 {
     int red = (int)(rgb.r);
     int green = (int)(rgb.g);
@@ -337,9 +318,9 @@ ansi_8_t cursor_backward(int n)
     return buf;
 }
 
-/* ==================== HSV转RGB ==================== */
+/* ==================== HSV转sRGB ==================== */
 
-rgb_t hsv_to_rgb(hsv_t hsv) {
+srgb_t hsv_to_rgb(hsv_t hsv) {
 
     hsv.h = ((hsv.h % 360) + 360);
     hsv.h = hsv.h % 360;
@@ -350,7 +331,7 @@ rgb_t hsv_to_rgb(hsv_t hsv) {
     double c = v * s;
     double x = c * (1 - fabs(fmod(h / 60.0, 2.0) - 1.0));
 
-    rgb_t rgb;
+    srgb_t rgb;
 
     double r;
     double g;
@@ -393,7 +374,8 @@ rgb_t hsv_to_rgb(hsv_t hsv) {
     return rgb;
 }
 
-hsv_t rgb_to_hsv(rgb_t rgb) {
+/* ==================== sRGB转HSV ==================== */
+hsv_t rgb_to_hsv(srgb_t rgb) {
     double dr = (double)(rgb.r) / 255.0;
     double dg = (double)(rgb.g) / 255.0;    
     double db = (double)(rgb.b) / 255.0;
@@ -422,8 +404,37 @@ hsv_t rgb_to_hsv(rgb_t rgb) {
 
 
 }
-rgb_t lab_to_rgb(lab_t lab) {
-    rgb_t rgb;
 
-    return rgb;
+inline srgb_t hsb_to_rgb(hsb_t hsb) {
+    return hsv_to_rgb((hsv_t){hsb.h, hsb.s, hsb.v});
+}
+
+inline hsb_t rgb_to_hsb(srgb_t rgb) {
+    return rgb_to_hsv(rgb);
+}
+
+
+void srgb_to_linrgb(srgb_t srgb, linrgb_t *linrgb) {
+    assert(linrgb != NULL);
+    linrgb->r = (double)(srgb.r) / 255.0;
+    linrgb->g = (double)(srgb.g) / 255.0;
+    linrgb->b = (double)(srgb.b) / 255.0;
+}
+
+
+void linrgb_to_xyz(linrgb_t *linrgb,xyz_t *xyz){
+    assert(linrgb!=NULL);
+    assert(xyz!=NULL);
+    
+    xyz->x = (0.4124564*linrgb->r)+(0.3575761*linrgb->g)+(0.1804375*linrgb->b);
+    xyz->y = (0.2126729*linrgb->r)+(0.7151522*linrgb->g)+(0.0721750*linrgb->b);
+    xyz->z = (0.0193339*linrgb->r)+(0.1191920*linrgb->g)+(0.9503041*linrgb->b);
+}
+
+void srgb_to_xyz(srgb_t rgb,xyz_t *xyz){
+    assert(xyz!=NULL);
+    linrgb_t linrgb;
+    linrgb_t *linrgb_p = &linrgb;
+    srgb_to_linrgb(rgb,linrgb_p);
+    linrgb_to_xyz(linrgb_p,xyz);
 }
