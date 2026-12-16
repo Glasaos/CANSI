@@ -1,5 +1,5 @@
 #ifndef CILIR_FORMAT_H
-#define COLOR_FORMAT
+#define CILIR_FORMAT_H
 #include <stdint.h>
 
 //最常用的rgb颜色编码,IEC 61966-2-1:1999规范
@@ -21,15 +21,13 @@ typedef struct {
     uint16_t h;
     uint16_t s;
     uint16_t v;
-}hsv_t;
+} hsv_t;
 
 typedef struct {
     uint16_t h;
     uint16_t s;
-    uint16_t v;
-}hsb_t;
-
-typedef hsb_t hsv_t;
+    uint16_t b;
+} hsb_t;
 
 typedef struct {
     double h;
@@ -45,23 +43,23 @@ typedef struct {
 
 // CIE 1931 XYZ颜色空间结构体
 typedef struct {
-    int8_t l;
+    int8_t l;   
     int8_t a;
     int8_t b;
 }lab_t;
 
 /* ==================== HSV(HSB)转sRGB ==================== */
 
-srgb_t hsv_to_rgb(hsv_t hsv);
+srgb_t hsv_to_srgb(hsv_t hsv);
 //ih为0~360
 //is和iv为0~100
-srgb_t hsb_to_rgb(hsb_t hsb);
+srgb_t hsb_to_srgb(hsb_t hsb);
 
 /* ==================== sRGB转HSV(HSB) ==================== */
-hsv_t rgb_to_hsv(srgb_t rgb);
+hsv_t srgb_to_hsv(srgb_t rgb);
 //ih为0~360
 //is和iv为0~100
-hsb_t rgb_to_hsb(srgb_t rgb);
+hsb_t srgb_to_hsb(srgb_t rgb);
 
 /* ==================== sRGB转linRBG ==================== */
 void srgb_to_linrgb(srgb_t srgb, linrgb_t *linrgb);

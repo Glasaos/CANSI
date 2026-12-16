@@ -111,7 +111,7 @@ static void fg_rgb_show(void){
     srgb_t rgb = {0, 0, 0}; // 初始RGB值
     for (uint16_t i = 0; i < 360;++i) {
         hsv.h = i; // 仅改变色相，饱和度和明度保持不变
-        rgb = hsv_to_rgb(hsv); // 将HSV转换为RGB
+        rgb = hsv_to_srgb(hsv); // 将HSV转换为RGB
         printf("%s%3d ", fg_rgb(rgb).str,i);
         if((i + 1) % 10 == 0) putchar('\n');
         
@@ -136,9 +136,9 @@ static void hsv_show(void){
     for(int i = 0;i <360;++i){
         for(int j = 0;j<(HEIGHT);++j){
             for(int k = 0;k<(WIDTH);++k){
-                rgb_st = hsv_to_rgb(hsv); 
+                rgb_st = hsv_to_srgb(hsv); 
                 --hsv.v;
-                rgb_bg = hsv_to_rgb(hsv);               
+                rgb_bg = hsv_to_srgb(hsv);               
                 fputs(fg_rgb(rgb_st).str,stdout);
                 fputs(bg_rgb(rgb_bg).str,stdout);
                 ++hsv.v;

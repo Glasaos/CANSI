@@ -9,12 +9,26 @@ C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 
 ## 目录/Table of contents
 
-- **cANSI.h**:接口：转义序列宏、函数声明、结构体
-- **cANSI.c**:实现：初始化、256 色/RGB 生成、光标序列、HSV 转换
-- **examples/main.c**:演示: 基本的色彩演示
-- **Makefile**:gcc + bash 构建脚本
-- **paint.c** 使用更加抽象但是优越的方式控制像素(开发中)
-- **LICENSE**:许可证,注意,是AGBL_v3许可证
+```text
+│  .editorconfig
+│  .gitignore
+│  LICENSE
+│  Makefile
+│  README.md
+│
+├─examples
+│      main.c
+│
+├─include
+│      cANSI.h
+│      color_format.h
+│      vt100_define.h
+│
+└─src
+        cANSI.c
+        color_format.c
+        paint.c
+```
 
 ## 特性/Characteristics
 

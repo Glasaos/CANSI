@@ -76,7 +76,7 @@
 #define CURSOR_RESTORE      "\033[u"      // 恢复光标位置
 #define CURSOR_HIDE         "\033[?25l"   // 隐藏光标
 #define CURSOR_SHOW         "\033[?25h"   // 显示光标
-
+#define CURSOR_HOME         "\033[H"
 
 /* 复合字面量宏 (需要C99 起) */
 /* 注意:如果需要处理后的字符串，请使用strcpy等直接拷贝数据的方式 */
@@ -129,7 +129,7 @@
 
 /* ==================== 光标控制（复合字面量） ==================== */
 /* 光标移动到左上角 */
-#define CURSOR_HOME         "\033[H"
+
 
 /* 移动到指定行列，例如：printf("%s", CURSOR_POS(10, 20)); */
 #define CURSOR_POS(row, col) \
@@ -182,3 +182,5 @@
 #define ENQ 5   //询问
 
 #endif /*VT100_DEFINE*/
+
+//冷知识:最早版本的cANSI大概就是这个样子

@@ -1,9 +1,10 @@
 #include "../include/color_format.h"
 #include <math.h>
+#include <assert.h>
 
 /* ==================== HSV转sRGB ==================== */
 
-srgb_t hsv_to_rgb(hsv_t hsv) {
+srgb_t hsv_to_srgb(hsv_t hsv) {
 
     hsv.h = ((hsv.h % 360) + 360);
     hsv.h = hsv.h % 360;
@@ -58,7 +59,7 @@ srgb_t hsv_to_rgb(hsv_t hsv) {
 }
 
 /* ==================== sRGB转HSV ==================== */
-hsv_t rgb_to_hsv(srgb_t rgb) {
+hsv_t srgb_to_hsv(srgb_t rgb) {
     double dr = (double)(rgb.r) / 255.0;
     double dg = (double)(rgb.g) / 255.0;    
     double db = (double)(rgb.b) / 255.0;
@@ -90,12 +91,17 @@ hsv_t rgb_to_hsv(srgb_t rgb) {
 
 /* ==================== HSB ==================== */
 
-inline srgb_t hsb_to_rgb(hsb_t hsb) {
-    return hsv_to_rgb((hsv_t){hsb.h, hsb.s, hsb.v});
+inline srgb_t hsb_to_srgb(hsb_t hsb) {
+    return hsv_to_srgb((hsv_t){hsb.h, hsb.s, hsb.b});
 }
 
-inline hsb_t rgb_to_hsb(srgb_t rgb) {
-    return rgb_to_hsv(rgb);
+inline hsb_t srgb_to_hsb(srgb_t rgb) {
+    hsb_t hsb;
+    hsv_t hsv = srgb_to_hsv(rgb);
+    hsb.h = hsv.h;
+    hsb.s = hsv.s;
+    hsb.b = hsv.v;
+    return hsb;
 }
 
 

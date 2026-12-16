@@ -14,7 +14,7 @@ CC				= gcc
 lib				= ../include/cANSI.h
 
 src				= ../src/cANSI.c 
-main			= main.c
+
 CFLAGS			= -Wall -Wextra -O2 -std=iso9899:1999 -pedantic-errors -D_DEFAULT_SOURCE
 DEBUG_CFLAGS	= -O0 -ggdb -Wall -pedantic-errors -std=iso9899:1999 -D_DEFAULT_SOURCE
 BUILD			= build
@@ -24,8 +24,8 @@ show:$(BUILD)/cANSI.o $(BUILD)/main.o
 	$(CC) $(CFLAGS) $(BUILD)/main.o $(BUILD)/cANSI.o -lm -o show
 $(BUILD)/cANSI.o:$(src) $(lib) | build
 	$(CC) -c $(CFLAGS) $(src) -o $(BUILD)/cANSI.o
-$(BUILD)/main.o:$(EXAMPLES)/$(main) $(lib) | build
-	$(CC) -c $(CFLAGS) $(EXAMPLES)/$(main) -o $(BUILD)/main.o
+$(BUILD)/main.o:$(EXAMPLES)/main.c $(lib) | build
+	$(CC) -c $(CFLAGS) $(EXAMPLES)/main.c -o $(BUILD)/main.o
 
 
 build:
