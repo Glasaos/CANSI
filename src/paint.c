@@ -1,8 +1,8 @@
-#include "cANSI.h"
+#include "../include/cANSI.h"
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
-
+//待开发
 typedef struct{//存像素
     srgb_t rgb;
     char the_char[4];//记住,最后一个是\0

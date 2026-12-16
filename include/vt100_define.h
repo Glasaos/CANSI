@@ -1,70 +1,19 @@
-/*
- * 编码: UTF-8 无 BOM（本文件含中文注释）
- * gcc / clang: 默认按 UTF-8 读取，无需额外参数
- * MSVC: 必须加 /utf-8，否则报 C4819 并可能误解码中文
- * 本项目不加 BOM: BOM 会污染 #include 链，部分工具处理不干净
- *
- * Copyright (C) 2026 Glasaos
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License
- * as published by the Free Software Foundation, either version 3
- * of the License.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY.
- * See the LICENSE file for details.
- */
-
-#ifndef CANSI_H
-#define CANSI_H
-
-#if defined(__cplusplus)
-extern "C" {
-#endif
-
-/* ==================== Windows 兼容性支持 ==================== */
-#if defined(_WIN32)
-#include <windows.h>
-/**
- * 初始化 Windows 控制台以支持 ANSI 转义序列。
- * 在 Windows 10+ 的终端中需要调用一次，以启用虚拟终端处理。
- * 返回 1 表示成功，0 表示失败。
- */
-
- // 设置控制台为UTF-8编码，确保正确显示非ASCII字符
-
-void setUTF(void);
-
-int init_ansi_support(void);
-
-
-#else
-/* 非 Windows 系统通常直接支持 ANSI，定义为空宏 */
-#define init_ansi_support() (1)
-#endif
-
-#include <math.h>
-#include <string.h>
-#include <stdint.h>
-#include <assert.h>
-
-
-
+#ifndef VT100_DEFINE
+#define VT100_DEFINE
 /* ==================== 属性控制（字符串字面量） ==================== */
 /* 基本属性控制 */
 #define RESET_ALL   "\033[0m"     // 重置所有属性
 #define BOLD        "\033[1m"     // 加粗/高亮
 #define DIM         "\033[2m"     // 暗淡
-#define ITALIC      "\033[3m"     // 斜体
+#define ITALIC      "\033[3m"     // 斜体,部分终端可能用反显代替
 #define UNDERLINE   "\033[4m"     // 下划线
-#define BLINK       "\033[5m"     // 闪烁
+#define BLINK       "\033[5m"     // 闪烁,可能不支持
 #define REVERSE     "\033[7m"     // 反显（前景背景互换）
 #define HIDDEN      "\033[8m"     // 隐藏
-#define STRIKE      "\033[9m"     // 删除线
+#define STRIKE      "\033[9m"     // 删除线,在比较老旧的终端很可能不支持
 
 /* 属性取消（单独关闭某个属性）*/
-#define BOLD_OFF       "\033[21m"     // 关闭加粗（注意：21不是标准，有些终端不支持）
+#define BOLD_OFF       "\033[21m"     // 关闭加粗,大部分有些终端不支持,并且有歧义
 #define ITALIC_OFF     "\033[23m"     // 关闭斜体
 #define UNDERLINE_OFF  "\033[24m"     // 关闭下划线
 #define BLINK_OFF      "\033[25m"     // 关闭闪烁
@@ -127,121 +76,6 @@ int init_ansi_support(void);
 #define CURSOR_RESTORE      "\033[u"      // 恢复光标位置
 #define CURSOR_HIDE         "\033[?25l"   // 隐藏光标
 #define CURSOR_SHOW         "\033[?25h"   // 显示光标
-
-/* ==================== 字符串拼接结构体类型定义 ==================== */
-
-typedef struct{
-    char str[8]; 
-}ansi_8_t;
-
-/*                                                   
- * cursor_up:光标上移                                
- * cursor_down:光标下移                               
- * cursor_forward:光标右移                            
- * cursor_backward:光标左移                           
- * 传入int需要在(0-999)                               
- */                                          
-typedef struct{
-    char str[12]; 
-}ansi_12_t;
-
-/*                                                  
- * fg_256:前景色,传入int需要在(0-255)                  
- * bg_256:背景色,传入int需要在(0-255)                  
- * cursor_pos:移动到指定行列                          
- * 传入int row行, int col列                          
- *                                                  
- */
-typedef struct{
-    char str[24]; 
-}ansi_24_t;
-
-/*                                                  
- * fg_rgb:前景RGB,传入int red,green,blue需要在(0-255) 
- * bg_rgb:背景RGB,传入int red,green,blue需要在(0-255)                                                 
- *
- */
-
-//最常用的rgb颜色编码,IEC 61966-2-1:1999规范
-typedef struct {
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
-}srgb_t;
-
-//线性RGB颜色空间结构体
-typedef struct {
-    double r;
-    double g;
-    double b;
-}linrgb_t;
-
-//HSV颜色空间结构体
-typedef struct {
-    uint16_t h;
-    uint16_t s;
-    uint16_t v;
-}hsv_t;
-
-typedef struct {
-    uint16_t h;
-    uint16_t s;
-    uint16_t v;
-}hsb_t;
-
-typedef hsb_t hsv_t;
-
-typedef struct {
-    double h;
-    double s;
-    double l;
-}hsl_t;
-
-typedef struct {
-    double x;
-    double y;
-    double z;
-}xyz_t;
-
-// CIE 1931 XYZ颜色空间结构体
-typedef struct {
-    int8_t l;
-    int8_t a;
-    int8_t b;
-}lab_t;
-
-
- /* 前景 256 色 */
-ansi_12_t fg_256(int color);
-
-/* 背景 256 色 */
-ansi_12_t bg_256(int color);
-
-/* ==================== RGB 真彩色 ==================== */
-
-/* 前景 RGB */
-ansi_24_t fg_rgb(srgb_t rgb);
-
-/* 背景 RGB */
-ansi_24_t bg_rgb(srgb_t rgb);
-
-
-/* ==================== 光标控制 ==================== */
-
-/* 移动到指定行列 */
-ansi_12_t cursor_pos(int row, int col);
-
-/* 上移 n 行 */
-ansi_8_t cursor_up(int n);
-
-/* 下移 n 行 */
-ansi_8_t cursor_down(int n);
-
-/* 右移 n 列 */
-ansi_8_t cursor_forward(int n);
-
-/* 左移 n 列 */
-ansi_8_t cursor_backward(int n);
 
 
 /* 复合字面量宏 (需要C99 起) */
@@ -341,35 +175,10 @@ ansi_8_t cursor_backward(int n);
 
 
 
+
 /* ==================== 其他 ==================== */
 /* ASCII 转义字符的数值 */
 #define ESC 27  //返回
 #define ENQ 5   //询问
-//TODO:可能未来的拓展
 
-/* ==================== HSV(HSB)转sRGB ==================== */
-
-srgb_t hsv_to_rgb(hsv_t hsv);
-//ih为0~360
-//is和iv为0~100
-srgb_t hsb_to_rgb(hsb_t hsb);
-
-/* ==================== sRGB转HSV(HSB) ==================== */
-hsv_t rgb_to_hsv(srgb_t rgb);
-//ih为0~360
-//is和iv为0~100
-hsb_t rgb_to_hsb(srgb_t rgb);
-
-/* ==================== sRGB转linRBG ==================== */
-void srgb_to_linrgb(srgb_t srgb, linrgb_t *linrgb);
-//linrgb的rgb的定义域为0~1,double类型
-
-/* ==================== linRGB转xyz ==================== */
-void linrgb_to_xyz(linrgb_t *linrgb,xyz_t *xyz);
-
-#if defined(__cplusplus)
-}
-#endif
-
-#endif /* CANSI_H */
-
+#endif /*VT100_DEFINE*/

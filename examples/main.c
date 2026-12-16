@@ -2,13 +2,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
-#include "../cANSI.h"
+#include "../include/cANSI.h"
 
 
 static void  fg_256_show(void);
 static void bg_256_show(void);
 static void fg_rgb_show(void);
-static void colorful_show(void);
+static void hsv_show(void);
+static void lab_show(void);
 
 int main(){
 #if defined(_WIN32)
@@ -54,8 +55,10 @@ int main(){
         return EXIT_SUCCESS;
     }
     fputs(CLEAR_ALL,stdout);
-    colorful_show();
+    hsv_show();
     fputs(CLEAR_ALL,stdout);
+
+
     return EXIT_SUCCESS;
 }
 
@@ -122,7 +125,7 @@ static void fg_rgb_show(void){
 #define UPPER_HALF_BLOCK "\u2580"
 
 #include <unistd.h>
-static void colorful_show(void){
+static void hsv_show(void){
     hsv_t hsv = {0,0,100};
     srgb_t rgb_st = {0,0,0};
     srgb_t rgb_bg = {0,0,0};
@@ -154,6 +157,12 @@ static void colorful_show(void){
         usleep(100000);
     }
     fputs(RESET_ALL, stdout); // 重置颜色
+    
 
 }   
+
+static void lab_show(void){
+    
+
+} 
 
