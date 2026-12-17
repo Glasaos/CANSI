@@ -58,28 +58,47 @@ srgb_t hsv_to_srgb(hsv_t hsv) {
     return rgb;
 }
 
+#define COLOR_EPS 1e-6f
+
+static inline int16_t int16max(int16_t a,int16_t b){
+    if(a<b)return b;
+    else if(a>b)return a;
+    return a;
+}
+
+static inline int16_t int16min(int16_t a,int16_t b){
+    if(a<b)return a;
+    else if(a>b)return b;
+    return a;
+}
+
 /* ==================== sRGB转HSV ==================== */
 hsv_t srgb_to_hsv(srgb_t rgb) {
     double dr = (double)(rgb.r) / 255.0;
     double dg = (double)(rgb.g) / 255.0;    
     double db = (double)(rgb.b) / 255.0;
-
-    double max = fmax(dr, fmax(dg, db));
-    double min = fmin(dr, fmin(dg, db));
+/*
+    double dmax = fmax(dr, fmax(dg, db));
+    double dmin = fmin(dr, fmin(dg, db));
     double delta = max - min;
+*/
+    double dmax = fmax(dr, fmax(dg, db));
+    int16_t max = int16max((int16_t)(rgb.r),(int16_t)(int16max(rgb.g,rgb.b)));
+    int16_t min = int16min((int16_t)(rgb.r),(int16_t)(int16min(rgb.g,rgb.b)));
+    int16_t delta = max - min;
 
     hsv_t hsv;
-    hsv.v = (uint16_t)(max * 100);
+    hsv.v = (uint8_t)(dmax * 100);
 
     if(delta == 0){
         hsv.h = 0;
         hsv.s = 0;
         } 
     else{
-        hsv.s = (uint16_t)((delta / max) * 100);
+        hsv.s = (uint8_t)((delta / max) * 100);
 
-        if(max == dr)hsv.h = (uint16_t)(60 * fmod(((dg - db) / delta), 6));
-        else if(max == dg)hsv.h = (uint16_t)(60 * (((db - dr) / delta) + 2));
+        if(max == rgb.r)hsv.h = (uint16_t)(60 * fmod(((dg - db) / delta), 6));
+        else if(max == rgb.g)hsv.h = (uint16_t)(60 * (((db - dr) / delta) + 2));
         else hsv.h = (uint16_t)(60 * (((dr - dg) / delta) + 4));
         }
         
@@ -108,11 +127,22 @@ inline hsb_t srgb_to_hsb(srgb_t rgb) {
 
 /* ==================== sRGB转线性RGB ==================== */
 
-void srgb_to_linrgb(srgb_t srgb, linrgb_t *linrgb) {
-    assert(linrgb != NULL);
-    linrgb->r = (double)(srgb.r) / 255.0;
-    linrgb->g = (double)(srgb.g) / 255.0;
-    linrgb->b = (double)(srgb.b) / 255.0;
+void srgb_to_linrgb(srgb_t srgb, linrgb_t *linrgb_p) {
+    assert(linrgb_p != NULL);
+
+    double cr = (double)(srgb.r)/255.0;
+    double cg = (double)(srgb.g)/255.0;
+    double cb = (double)(srgb.b)/255.0;
+
+    if(cr<=0.04045)linrgb_p->r = cr/12.92;
+    else if(cr>0.04045)linrgb_p->r = pow((cr+0.055)/1.055,2.4);
+
+    if(cg<=0.04045)linrgb_p->g = cg/12.92;
+    else if(cg>0.04045)linrgb_p->g = pow((cg+0.055)/1.055,2.4);
+
+    if(cb<=0.04045)linrgb_p->b = cb/12.92;
+    else if(cb>0.04045)linrgb_p->b = pow((cb+0.055)/1.055,2.4);
+
 }
 
 /* ==================== 线性RGB转xyz ==================== */

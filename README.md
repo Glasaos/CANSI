@@ -87,51 +87,12 @@ cANSI中的函数几乎没有第三方库的依赖(除了Windows.h)，你可以�
 
 #### Makefile
 
-**NOTE:** 该方案目前仅完全支持Windows平台，其他Linux操作系统可尝试，目前在Debian13xfce跑通
+**NOTE:** 该方案目前仅完全支持Windows10/11平台，其他Linux操作系统可尝试，目前在Debian13xfce成功部署
 
 ### Data Structure
 
 cANSI为多个字符串处理函数提供了单独的结构体
-同时单独为hsv_to_rgb函数单独设计了一个结构体
-
-```c
-struct ansi_8_t { char str[8]; };
-typedef  struct ansi_8_t ansi_8_t;
-/*
-- cursor_up:光标上移
-- cursor_down:光标下移
-- cursor_forward:光标右移
-- cursor_backward:光标左移
-- 传入int需要在(0-999)
-*/
-
-struct ansi_12_t { char str[12]; };
-typedef  struct ansi_12_t ansi_12_t;
-/*
-- fg_256:前景色,传入int需要在(0-255)
-- bg_256:背景色,传入int需要在(0-255)
-- cursor_pos:移动到指定行列
-- 传入int row行, int col列
-*/
-struct ansi_24_t { char str[24]; };
-typedef  struct ansi_24_t ansi_24_t;
-/*
-- fg_rgb:前景RGB,传入int red,green,blue需要在(0-255)
-- bg_rgb:背景RGB,传入int red,green,blue需要在(0-255)
-*/
-
-typedef struct rgb_t {
-    int r;
-    int g;
-    int b;
-}rgb_t;
-/*
-- hsv_to_rgb:HSV转RGB,传入
-- int色相(Hue，简H),需要在(0-360)
-- int饱和度(Saturation，简S),需要在(0-100)
-- int色明度（Value，简V),需要在(0-100)
-*/
-```
+同时单独为大量色彩协议提供了对应的结构体
 
 ### 越界行为未指定/unspecified
 
@@ -155,3 +116,5 @@ typedef struct rgb_t {
 - 宏定义版本与函数版本部分函数用法并不完全相同,请参考cANSI.h
 
 ### 断言/assert
+
+- 所有可以传入指针的函数禁止传入NULL

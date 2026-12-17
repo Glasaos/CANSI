@@ -4,37 +4,37 @@
 
 //最常用的rgb颜色编码,IEC 61966-2-1:1999规范
 typedef struct {
-    uint8_t r;
-    uint8_t g;
-    uint8_t b;
+    uint8_t r;//0x00~0xFF
+    uint8_t g;//0x00~0xFF
+    uint8_t b;//0x00~0xFF
 }srgb_t;
 
 //线性RGB颜色空间结构体
 typedef struct {
-    double r;
-    double g;
-    double b;
+    double r;//0.00~1.00
+    double g;//0.00~1.00
+    double b;//0.00~1.00
 }linrgb_t;
 
 //HSV颜色空间结构体
 typedef struct {
-    uint16_t h;
-    uint16_t s;
-    uint16_t v;
+    uint16_t h;//0~360
+    uint8_t s;//0~100
+    uint8_t v;
 } hsv_t;
-
+//HSV颜色空间结构体别名
 typedef struct {
-    uint16_t h;
-    uint16_t s;
-    uint16_t b;
+    uint16_t h;//0~360
+    uint8_t s;//0~100
+    uint8_t b;//0~100
 } hsb_t;
-
+/*
 typedef struct {
     double h;
     double s;
     double l;
 }hsl_t;
-
+*/
 typedef struct {
     double x;
     double y;
@@ -43,9 +43,9 @@ typedef struct {
 
 // CIE 1931 XYZ颜色空间结构体
 typedef struct {
-    int8_t l;   
-    int8_t a;
-    int8_t b;
+    int8_t l;//0~100(推荐值,非强制) 
+    int8_t a;//-0x80~0x80
+    int8_t b;//-0x80~0x80
 }lab_t;
 
 /* ==================== HSV(HSB)转sRGB ==================== */
@@ -67,4 +67,8 @@ void srgb_to_linrgb(srgb_t srgb, linrgb_t *linrgb);
 
 /* ==================== linRGB转xyz ==================== */
 void linrgb_to_xyz(linrgb_t *linrgb,xyz_t *xyz);
+
+/* ==================== 整合 ==================== */
+void srgb_to_xyz(srgb_t rgb,xyz_t *xyz);
+
 #endif

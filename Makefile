@@ -11,22 +11,24 @@
 
 
 CC				= gcc
-lib				= ../include/cANSI.h
+lib				= include/cANSI.h
 
-src				= ../src/cANSI.c 
+src1				= src/cANSI.c 
+src2				= src/color_format.c
 
 CFLAGS			= -Wall -Wextra -O2 -std=iso9899:1999 -pedantic-errors -D_DEFAULT_SOURCE
-DEBUG_CFLAGS	= -O0 -ggdb -Wall -pedantic-errors -std=iso9899:1999 -D_DEFAULT_SOURCE
+DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wundef -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wfloat-equal -Wuninitialized -Wswitch-default -Wswitch-enum -Wjump-misses-init -Wnull-dereference -Wshift-overflow -fanalyzer -std=iso9899:1999 -D_DEFAULT_SOURCE
 BUILD			= build
 EXAMPLES		= examples
 
-show:$(BUILD)/cANSI.o $(BUILD)/main.o 
-	$(CC) $(CFLAGS) $(BUILD)/main.o $(BUILD)/cANSI.o -lm -o show
-$(BUILD)/cANSI.o:$(src) $(lib) | build
-	$(CC) -c $(CFLAGS) $(src) -o $(BUILD)/cANSI.o
+show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o
+	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o $(BUILD)/color_format.o $(BUILD)/cANSI.o -lm -o show
+$(BUILD)/cANSI.o:$(src1) $(lib) | build
+	$(CC) -c $(DEBUG_CFLAGS) $(src1) -o $(BUILD)/cANSI.o
 $(BUILD)/main.o:$(EXAMPLES)/main.c $(lib) | build
-	$(CC) -c $(CFLAGS) $(EXAMPLES)/main.c -o $(BUILD)/main.o
-
+	$(CC) -c $(DEBUG_CFLAGS) $(EXAMPLES)/main.c -o $(BUILD)/main.o
+$(BUILD)/color_format.o:$(src2) | build
+	$(CC) -c $(DEBUG_CFLAGS) $(src2) -o $(BUILD)/color_format.o
 
 build:
 	@if [ ! -d "$(BUILD)" ]; then mkdir -p "$(BUILD)"; fi
