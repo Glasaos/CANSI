@@ -152,7 +152,7 @@ static void hsv_show(void){
         hsv.v = 100;
         ++hsv.h;
         fputs(CURSOR_RESTORE,stdout);
-        fflush(stdout);
+        //fflush(stdout);
         usleep(100000);
     }
     fputs(RESET_ALL, stdout); // 重置颜色
