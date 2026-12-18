@@ -1,7 +1,7 @@
 #include "../include/color_format.h"
 #include <math.h>
 #include <assert.h>
-
+#include <stddef.h>
 /* ==================== HSV转sRGB ==================== */
 
 srgb_t hsv_to_srgb(hsv_t hsv) {
@@ -111,7 +111,8 @@ hsv_t srgb_to_hsv(srgb_t rgb) {
 /* ==================== HSB ==================== */
 
 inline srgb_t hsb_to_srgb(hsb_t hsb) {
-    return hsv_to_srgb((hsv_t){hsb.h, hsb.s, hsb.b});
+    hsv_t hsv = {hsb.h, hsb.s, hsb.b};
+    return hsv_to_srgb(hsv);
 }
 
 inline hsb_t srgb_to_hsb(srgb_t rgb) {
