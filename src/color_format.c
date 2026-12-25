@@ -60,13 +60,13 @@ srgb_t hsv_to_srgb(hsv_t hsv) {
 
 #define COLOR_EPS 1e-6f
 
-static inline int16_t int16max(int16_t a,int16_t b){
+static inline uint8_t uint8max(uint8_t a,uint8_t b){
     if(a<b)return b;
     else if(a>b)return a;
     return a;
 }
 
-static inline int16_t int16min(int16_t a,int16_t b){
+static inline uint8_t uint8min(uint8_t a,uint8_t b){
     if(a<b)return a;
     else if(a>b)return b;
     return a;
@@ -74,37 +74,42 @@ static inline int16_t int16min(int16_t a,int16_t b){
 
 /* ==================== sRGB转HSV ==================== */
 hsv_t srgb_to_hsv(srgb_t rgb) {
-    double dr = (double)(rgb.r) / 255.0;
-    double dg = (double)(rgb.g) / 255.0;    
-    double db = (double)(rgb.b) / 255.0;
-/*
-    double dmax = fmax(dr, fmax(dg, db));
-    double dmin = fmin(dr, fmin(dg, db));
-    double delta = max - min;
-*/
-    double dmax = fmax(dr, fmax(dg, db));
-    int16_t max = int16max((int16_t)(rgb.r),(int16_t)(int16max(rgb.g,rgb.b)));
-    int16_t min = int16min((int16_t)(rgb.r),(int16_t)(int16min(rgb.g,rgb.b)));
-    int16_t delta = max - min;
-
     hsv_t hsv;
-    hsv.v = (uint8_t)(dmax * 100);
+    uint8_t ui8max =  uint8max(uint8max(rgb.r,rgb.g),rgb.b);
+    /*uint8_t ui8min = uint8min(uint8min(rgb.r,rgb.g),rgb.b);*/ //ui8min自始至终只用过一次
+    uint8_t ui8delta = ui8max - 
+        uint8min(uint8min(rgb.r,rgb.g),rgb.b); //ui8delta经过推理100%在0x00~0xFF
 
-    if(delta == 0){
-        hsv.h = 0;
+
+//h色相,0~360,uint16_t
+    int16_t i16h;//可能出现的负值，中转,后面必然被赋值,不用初始化
+    if(ui8delta == 0){
+        i16h = 0;
+    }
+    else if(ui8max == rgb.r){
+        i16h = (int16_t)(((int32_t)(rgb.g - rgb.b) * 60) / (int32_t)ui8delta);
+        if (i16h < 0) i16h += 360;                       /* 品红 -60 -> 300 */  
+    }
+    else if(ui8max == rgb.g){
+        i16h = (int16_t)(((((int32_t)rgb.b - (int32_t)rgb.r) * 60) / (int32_t)ui8delta) + (60*2));
+    }
+    else if(ui8max == rgb.b){
+         i16h = (int16_t)(((((int32_t)rgb.r - (int32_t)rgb.g) * 60) / (int32_t)ui8delta) + (60*4));
+    }
+hsv.h = (uint16_t)(i16h);
+
+
+//s,饱和度,0~100
+
+    if(ui8delta == 0){
         hsv.s = 0;
-        } 
-    else{
-        hsv.s = (uint8_t)((delta / max) * 100);
-
-        if(max == rgb.r)hsv.h = (uint16_t)(60 * fmod(((dg - db) / delta), 6));
-        else if(max == rgb.g)hsv.h = (uint16_t)(60 * (((db - dr) / delta) + 2));
-        else hsv.h = (uint16_t)(60 * (((dr - dg) / delta) + 4));
-        }
-        
+    }
+    else if(ui8delta != 0){
+        hsv.s = (uint8_t)((((uint32_t)(ui8delta) * 100 )+ (ui8max / 2)) / ui8max);
+    }
+//v,明度，0~100
+    hsv.v = (uint8_t)((ui8max * 100) / 255);
     return hsv;
-
-
 
 }
 
@@ -165,4 +170,20 @@ void srgb_to_xyz(srgb_t rgb,xyz_t *xyz){
     linrgb_t *linrgb_p = &linrgb;
     srgb_to_linrgb(rgb,linrgb_p);
     linrgb_to_xyz(linrgb_p,xyz);
+}
+
+/* ==================== xyz转lab ==================== */
+void static inline f(double t){
+    double delta = (double)(6/29);
+    if (t>fmod(delta,3))return fmod(t,(double)(1/3));
+
+}                        
+
+
+void xyz_to_lab(xyz_t *xyz,lab_t *lab){
+    assert(xyz!=NULL);
+    assert(lab!=NULL);
+    
+
+
 }

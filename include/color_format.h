@@ -20,7 +20,7 @@ typedef struct {
 typedef struct {
     uint16_t h;//0~360
     uint8_t s;//0~100
-    uint8_t v;
+    uint8_t v;//0~100
 } hsv_t;
 //HSV颜色空间结构体别名
 typedef struct {
@@ -28,17 +28,11 @@ typedef struct {
     uint8_t s;//0~100
     uint8_t b;//0~100
 } hsb_t;
-/*
+
 typedef struct {
-    double h;
-    double s;
-    double l;
-}hsl_t;
-*/
-typedef struct {
-    double x;
-    double y;
-    double z;
+    double x;//0~1(注意double不是完全精确的)
+    double y;//0~1
+    double z;//0~1
 }xyz_t;
 
 // CIE 1931 XYZ颜色空间结构体
@@ -71,4 +65,4 @@ void linrgb_to_xyz(linrgb_t *linrgb,xyz_t *xyz);
 /* ==================== 整合 ==================== */
 void srgb_to_xyz(srgb_t rgb,xyz_t *xyz);
 
-#endif
+#endif/*CILIR_FORMAT_H*/

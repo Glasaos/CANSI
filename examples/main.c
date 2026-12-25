@@ -142,11 +142,13 @@ static void hsv_show(void){
                 fputs(bg_rgb(rgb_bg).str,stdout);
                 ++hsv.v;
                 fputs(UPPER_HALF_BLOCK,stdout);
+                
                 ++hsv.s; 
             }
             hsv.s = 0;
             hsv.v-=2;            
             putchar('\n');
+            fputsr(RESET_ALL,stdout);
         }
         hsv.s = 0;
         hsv.v = 100;
