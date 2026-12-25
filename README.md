@@ -13,21 +13,21 @@ C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 │  .editorconfig
 │  .gitignore
 │  LICENSE
-│  Makefile
+│  Makefile//测试文件构建脚本
 │  README.md
 │
 ├─examples
-│      main.c
+│      main.c//展示与测试文件
 │
 ├─include
-│      cANSI.h
-│      color_format.h
-│      vt100_define.h
+│      cANSI.h//主文件，同时存在待分类与杂项
+│      color_format.h//颜色格式转换
+│      vt100_define.h//大量宏定义
 │
 └─src
         cANSI.c
         color_format.c
-        paint.c
+        paint.c//暂时弃用
 ```
 
 ## 特性/Characteristics
