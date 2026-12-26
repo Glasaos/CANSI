@@ -148,7 +148,7 @@ static void hsv_show(void){
             hsv.s = 0;
             hsv.v-=2;            
             putchar('\n');
-            fputsr(RESET_ALL,stdout);
+            fputs(RESET_ALL,stdout);
         }
         hsv.s = 0;
         hsv.v = 100;

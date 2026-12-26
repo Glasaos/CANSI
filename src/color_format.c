@@ -6,6 +6,8 @@
 
 srgb_t hsv_to_srgb(hsv_t hsv) {
 
+//转起来
+
     hsv.h = ((hsv.h % 360) + 360);
     hsv.h = hsv.h % 360;
 
@@ -58,7 +60,6 @@ srgb_t hsv_to_srgb(hsv_t hsv) {
     return rgb;
 }
 
-#define COLOR_EPS 1e-6f
 
 static inline uint8_t uint8max(uint8_t a,uint8_t b){
     if(a<b)return b;
