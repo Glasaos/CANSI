@@ -174,6 +174,7 @@ void srgb_to_xyz(srgb_t rgb,xyz_t *xyz){
 }
 
 /* ==================== xyz转lab ==================== */
+/*
 void static inline f(double t){
     double delta = (double)(6/29);
     if (t>fmod(delta,3))return fmod(t,(double)(1/3));
@@ -188,3 +189,5 @@ void xyz_to_lab(xyz_t *xyz,lab_t *lab){
 
 
 }
+
+*/
