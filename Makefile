@@ -8,7 +8,7 @@
 #             bash 5.x (MINGW64)
 #             gcc 15.1.0 (MinGW-w64 UCRT64)
 
-
+.PHONY: all clean 
 
 CC				= gcc
 lib				= include/cANSI.h
@@ -20,7 +20,7 @@ CFLAGS			= -Wall -Wextra -O2 -std=iso9899:1999 -pedantic-errors -D_DEFAULT_SOURC
 DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wundef -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wfloat-equal -Wuninitialized -Wswitch-default -Wswitch-enum -Wjump-misses-init -Wnull-dereference -Wshift-overflow -fanalyzer -std=iso9899:1999 -D_DEFAULT_SOURCE
 BUILD			= build
 EXAMPLES		= examples
-
+OUT				= show
 show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o
 	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o $(BUILD)/color_format.o $(BUILD)/cANSI.o -lm -o show
 $(BUILD)/cANSI.o:$(src1) $(lib) | build
@@ -30,9 +30,16 @@ $(BUILD)/main.o:$(EXAMPLES)/main.c $(lib) | build
 $(BUILD)/color_format.o:$(src2) | build
 	$(CC) -c $(DEBUG_CFLAGS) $(src2) -o $(BUILD)/color_format.o
 
-build:
-	@if [ ! -d "$(BUILD)" ]; then mkdir -p "$(BUILD)"; fi
 
-clean:
-	-@if [ -f show.exe ]; then rm -f show.exe; fi
-	-@if [ -d "$(BUILD)" ]; then rm -rf "$(BUILD)"; fi
+
+
+all:$(OUT) $(BUILD)
+	
+clean:$(BUILD)
+	$(RM) $(OUT) show.exe show.out
+	$(RM) $(BUILD)/*.o
+
+$(BUILD):
+	mkdir $(BUILD)
+
+
