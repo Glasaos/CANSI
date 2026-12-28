@@ -23,10 +23,10 @@ EXAMPLES		= examples
 OUT				= show
 LIBA			= libcansi.a
 
-show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o
+show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o $(BUILD)/$(LIBA)
 	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o  -L./build -lm -lcansi -o show
 
-$(BUILD)/$(LIBA):$(BUILD)/color_format.o $(BUILD)/cANSI.o
+$(BUILD)/$(LIBA):$(BUILD)/color_format.o $(BUILD)/cANSI.o | build
 	ar rcs $(BUILD)/$(LIBA) $(BUILD)/color_format.o $(BUILD)/cANSI.o
 
 $(BUILD)/cANSI.o:$(src1) $(lib) | build
