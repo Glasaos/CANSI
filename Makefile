@@ -8,7 +8,7 @@
 #             bash 5.x (MINGW64)
 #             gcc 15.1.0 (MinGW-w64 UCRT64)
 
-.PHONY: all clean 
+.PHONY: all clean watch build
 
 CC				= gcc
 lib				= include/cANSI.h
@@ -21,8 +21,14 @@ DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-co
 BUILD			= build
 EXAMPLES		= examples
 OUT				= show
+LIBA			= libcansi.a
+
 show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o
-	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o $(BUILD)/color_format.o $(BUILD)/cANSI.o -lm -o show
+	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o  -L./build -lm -lcansi -o show
+
+$(BUILD)/$(LIBA):$(BUILD)/color_format.o $(BUILD)/cANSI.o
+	ar rcs $(BUILD)/$(LIBA) $(BUILD)/color_format.o $(BUILD)/cANSI.o
+
 $(BUILD)/cANSI.o:$(src1) $(lib) | build
 	$(CC) -c $(DEBUG_CFLAGS) $(src1) -o $(BUILD)/cANSI.o
 $(BUILD)/main.o:$(EXAMPLES)/main.c $(lib) | build
@@ -31,7 +37,8 @@ $(BUILD)/color_format.o:$(src2) | build
 	$(CC) -c $(DEBUG_CFLAGS) $(src2) -o $(BUILD)/color_format.o
 
 
-
+watch:$(OUT) 
+	
 
 all:$(OUT) $(BUILD)
 	
@@ -40,6 +47,10 @@ clean:$(BUILD)
 	$(RM) $(BUILD)/*.o
 
 $(BUILD):
-	mkdir $(BUILD)
+	mkdir -p build
+
+
+
+
 
 
