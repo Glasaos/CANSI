@@ -24,7 +24,7 @@ OUT				= show
 LIBA			= libcansi.a
 
 show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o $(BUILD)/$(LIBA)
-	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o  -L./build -lm -lcansi -o show
+	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o  -L./build  -lcansi -lm  -o show
 
 $(BUILD)/$(LIBA):$(BUILD)/color_format.o $(BUILD)/cANSI.o | build
 	ar rcs $(BUILD)/$(LIBA) $(BUILD)/color_format.o $(BUILD)/cANSI.o
