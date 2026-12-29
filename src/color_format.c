@@ -83,7 +83,7 @@ hsv_t srgb_to_hsv(srgb_t rgb) {
 
 
 //h色相,0~360,uint16_t
-    int16_t i16h;//可能出现的负值，中转,后面必然被赋值,不用初始化
+    int16_t i16h = 0;//可能出现的负值，中转,后面必然被赋值
     if(ui8delta == 0){
         i16h = 0;
     }
@@ -167,6 +167,7 @@ void linrgb_to_xyz(linrgb_t *linrgb,xyz_t *xyz){
 
 void srgb_to_xyz(srgb_t rgb,xyz_t *xyz){
     assert(xyz!=NULL);
+
     linrgb_t linrgb;
     linrgb_t *linrgb_p = &linrgb;
     srgb_to_linrgb(rgb,linrgb_p);
@@ -174,20 +175,46 @@ void srgb_to_xyz(srgb_t rgb,xyz_t *xyz){
 }
 
 /* ==================== xyz转lab ==================== */
-/*
-void static inline f(double t){
-    double delta = (double)(6/29);
-    if (t>fmod(delta,3))return fmod(t,(double)(1/3));
-
-}                        
 
 
+#define EPS     0.00885645167903563
+#define KAPPA   903.296296296296296
+#define XN      0.95047             //使用srgb_to_xyz()传入为(255,255,255)的srgb_t类型获得
+#define YN      1.00000
+#define ZN      1.08883
+
+static double f(double t){
+    assert(t>=0.0);
+
+    if(t>EPS){
+        return pow(t,(1.0/3.0));
+    }
+    //t>=0 and t<=pow 
+    return (KAPPA * t + 16.0) / 116.0;
+
+}
 void xyz_to_lab(xyz_t *xyz,lab_t *lab){
     assert(xyz!=NULL);
     assert(lab!=NULL);
     
+    double x = f(xyz->x/XN);
+    double y = f(xyz->y/YN);
+    double z = f(xyz->z/ZN);
 
+    double l = (116.0*y)-16.0;
+    double a = 500.0*(x-y);
+    double b = 200*(y-z);
+
+    lab->l = (int8_t)lround(l);
+    lab->a = (int8_t)lround(a);
+    lab->b = (int8_t)lround(b);
 
 }
 
-*/
+/* ==================== 整合sRGB转lab ==================== */
+void srgb_to_lab(srgb_t rgb,lab_t *labp){
+    assert(labp!=NULL);
+    xyz_t xyz;
+    srgb_to_xyz(rgb,&xyz);
+    xyz_to_lab(&xyz,labp);
+}

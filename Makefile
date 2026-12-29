@@ -8,7 +8,7 @@
 #             bash 5.x (MINGW64)
 #             gcc 15.1.0 (MinGW-w64 UCRT64)
 
-.PHONY: all clean watch build
+.PHONY: all clean watch debug
 
 CC				= gcc
 lib				= include/cANSI.h
@@ -17,34 +17,57 @@ src1				= src/cANSI.c
 src2				= src/color_format.c
 
 CFLAGS			= -Wall -Wextra -O2 -std=iso9899:1999 -pedantic-errors -D_DEFAULT_SOURCE
-DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wundef -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wfloat-equal -Wuninitialized -Wswitch-default -Wswitch-enum -Wjump-misses-init -Wnull-dereference -Wshift-overflow -fanalyzer -std=iso9899:1999 -D_DEFAULT_SOURCE
 BUILD			= build
 EXAMPLES		= examples
 OUT				= show
 LIBA			= libcansi.a
 
+DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wundef -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wfloat-equal -Wuninitialized -Wswitch-default -Wswitch-enum -Wjump-misses-init -Wnull-dereference -Wshift-overflow -fanalyzer -std=iso9899:1999 -D_DEFAULT_SOURCE
+LIBAD			= libcansid.a
+
+
 show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o $(BUILD)/$(LIBA)
-	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main.o  -L./build  -lcansi -lm  -o show
+	$(CC) $(CFLAGS) $(BUILD)/main.o  -L./build  -lcansi -lm  -o show
 
 $(BUILD)/$(LIBA):$(BUILD)/color_format.o $(BUILD)/cANSI.o | build
 	ar rcs $(BUILD)/$(LIBA) $(BUILD)/color_format.o $(BUILD)/cANSI.o
 
 $(BUILD)/cANSI.o:$(src1) $(lib) | build
-	$(CC) -c $(DEBUG_CFLAGS) $(src1) -o $(BUILD)/cANSI.o
+	$(CC) -c $(CFLAGS) $(src1) -o $(BUILD)/cANSI.o
 $(BUILD)/main.o:$(EXAMPLES)/main.c $(lib) | build
-	$(CC) -c $(DEBUG_CFLAGS) $(EXAMPLES)/main.c -o $(BUILD)/main.o
+	$(CC) -c $(CFLAGS) $(EXAMPLES)/main.c -o $(BUILD)/main.o
 $(BUILD)/color_format.o:$(src2) | build
-	$(CC) -c $(DEBUG_CFLAGS) $(src2) -o $(BUILD)/color_format.o
+	$(CC) -c $(CFLAGS) $(src2) -o $(BUILD)/color_format.o
+
+
+#Debug
+show_d:$(BUILD)/cANSI_d.o $(BUILD)/main_d.o $(BUILD)/color_format_d.o $(BUILD)/$(LIBAD)
+	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main_d.o  -L./build  -lcansid -lm  -o show
+
+$(BUILD)/$(LIBAD):$(BUILD)/color_format_d.o $(BUILD)/cANSI_d.o | build
+	ar rcs $(BUILD)/$(LIBAD) $(BUILD)/color_format_d.o $(BUILD)/cANSI.o
+
+$(BUILD)/cANSI_d.o:$(src1) $(lib) | build
+	$(CC) -c $(DEBUG_CFLAGS) $(src1) -o $(BUILD)/cANSI_d.o
+$(BUILD)/main_d.o:$(EXAMPLES)/main.c $(lib) | build
+	$(CC) -c $(DEBUG_CFLAGS) $(EXAMPLES)/main.c -o $(BUILD)/main_d.o
+$(BUILD)/color_format_d.o:$(src2) | build
+	$(CC) -c $(DEBUG_CFLAGS) $(src2) -o $(BUILD)/color_format_d.o
+
+
 
 
 watch:$(OUT) 
-	
+	ls ./src/*.c | entr -c make run 
+	ls ./include*.h | entr -c make run 
 
 all:$(OUT) $(BUILD)
+debug:show_d $(BUILD)
 	
 clean:$(BUILD)
 	$(RM) $(OUT) show.exe show.out
 	$(RM) $(BUILD)/*.o
+	$(RM) $(BUILD)/*.a
 
 $(BUILD):
 	mkdir -p build
