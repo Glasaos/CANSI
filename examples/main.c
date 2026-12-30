@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -118,12 +117,26 @@ static void fg_rgb_show(void){
     fputs(RESET_ALL, stdout); // 重置颜色
 }
 
+
 #define HEIGHT  50
 #define WIDTH   100
 #define FULL_BLOCK "\u2588"
 #define UPPER_HALF_BLOCK "\u2580"
 
-#include <unistd.h>
+static void sleep_ms(unsigned long ms)
+{
+#ifdef _WIN32
+    Sleep((DWORD)ms);
+#else
+    struct timespec ts;
+    ts.tv_sec = (time_t)(ms / 1000);
+    ts.tv_nsec = (long)(ms % 1000) * 1000000L;
+
+    while (nanosleep(&ts, &ts) == -1 && errno == EINTR) {
+    }
+#endif
+}
+
 static void hsv_show(void){
     hsv_t hsv = {0,0,100};
     srgb_t rgb_st = {0,0,0};
@@ -155,7 +168,7 @@ static void hsv_show(void){
         ++hsv.h;
         fputs(CURSOR_RESTORE,stdout);
         //fflush(stdout);
-        usleep(100000);
+        sleep_ms(100000);
     }
     fputs(RESET_ALL, stdout); // 重置颜色
     

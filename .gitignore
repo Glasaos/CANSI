@@ -2,6 +2,7 @@ cat > .gitignore <<'EOF'
 # 构建产物
 build/
 *.exe
+config.mak
 
 # 备份/临时文件
 *.bak

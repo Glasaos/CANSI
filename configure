@@ -1,0 +1,203 @@
+#!/bin/sh
+
+# configure - detect the C toolchain and target OS for CANSI.
+#
+# Like TinyCC's configure, this is a POSIX shell script that probes the
+# selected compiler before writing build configuration. CANSI only needs
+# the generated config.mak with CC, TARGET_OS and HOST_OS; no config.h is created.
+# HOST_OS is the system running configure: WINNT, LINUX, MAC, or another
+# uname result when it is not one of those three systems.
+#
+# Usage:
+#   ./configure [--cc=COMMAND]
+#   CC=COMMAND ./configure
+#
+# If CC/--cc is omitted, gcc, clang and cc are tried in that order.
+# COMMAND may contain compiler options, for example:
+#   CC='clang --target=x86_64-w64-windows-gnu' ./configure
+
+# This is make from Deepseek V4.1 flash, may be uncertainty.
+
+
+
+set -u
+
+topdir=$(CDPATH= cd -- "$(dirname -- "$0")" 2>/dev/null && pwd) || {
+    echo "configure: error: cannot locate the script directory" >&2
+    exit 1
+}
+config_mak=$topdir/config.mak
+
+die()
+{
+    printf 'configure: error: %s\n' "$*" >&2
+    exit 1
+}
+
+usage()
+{
+    cat <<'EOF'
+Usage: ./configure [--cc=COMMAND]
+
+Probe a C compiler and write config.mak in the project root.
+The generated file contains only CC, TARGET_OS and HOST_OS.
+
+Environment:
+  CC            compiler command to probe (default: first of gcc, clang, cc)
+
+Options:
+  --cc=COMMAND  use COMMAND instead of $CC or the default search
+  -h, --help    show this help
+
+On Windows, Clang gets --target=x86_64-w64-windows-gnu when it does not
+already target MinGW. GCC and Clang are supported.
+EOF
+}
+
+cc=${CC:-}
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --cc=*)
+            cc=${1#--cc=}
+            ;;
+        --cc)
+            shift
+            [ "$#" -gt 0 ] || die "--cc requires an argument"
+            cc=$1
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        *)
+            die "unknown option '$1' (try --help)"
+            ;;
+    esac
+    shift
+done
+
+if [ -z "$cc" ]; then
+    for candidate in gcc clang cc; do
+        if command -v "$candidate" >/dev/null 2>&1; then
+            cc=$candidate
+            break
+        fi
+    done
+fi
+[ -n "$cc" ] || die "no C compiler found; install gcc/clang or set CC"
+
+# Word splitting is intentional: cc may be a path plus options.
+cc_cmd=${cc%%[[:space:]]*}
+command -v "$cc_cmd" >/dev/null 2>&1 || die "C compiler '$cc_cmd' not found"
+
+host_kernel=$(uname -s 2>/dev/null) || die "uname failed"
+case "$host_kernel" in
+    MINGW*|MSYS*|CYGWIN*)
+        host_windows=yes
+        host_os=WINNT
+        exe_suffix=.exe
+        ;;
+    Linux*)
+        host_windows=no
+        host_os=LINUX
+        exe_suffix=
+        ;;
+    Darwin*)
+        host_windows=no
+        host_os=MAC
+        exe_suffix=
+        ;;
+    *)
+        host_windows=no
+        host_os=${host_kernel:-UNIX}
+        exe_suffix=
+        ;;
+esac
+
+# Probe predefined macros rather than parsing --version text: a GCC driver
+# called cc.exe, for example, does not print the string "GCC" in its banner.
+# The probes do not create files in the source tree.
+predefs=$($cc -dM -E -x c /dev/null 2>/dev/null) ||
+    die "'$cc' failed to preprocess C source"
+
+case "$predefs" in
+    *"#define __clang__ "*)
+        cc_family=clang
+        ;;
+    *"#define __TINYC__ "*)
+        die "TinyCC is not supported by this project; use GCC or Clang"
+        ;;
+    *"#define __GNUC__ "*)
+        cc_family=gcc
+        ;;
+    *)
+        die "unsupported compiler '$cc' (GCC or Clang required)"
+        ;;
+esac
+
+# Clang on Windows defaults to the MSVC target. This project uses MinGW
+# headers and libraries, so ask Clang for the GNU target unless the chosen
+# compiler command already targets MinGW.
+if [ "$cc_family" = clang ] && [ "$host_windows" = yes ]; then
+    case "$predefs" in
+        *"#define __MINGW32__ "*|*"#define __MINGW64__ "*)
+            ;;
+        *)
+            case " $cc " in
+                *" --target="*)
+                    die "Clang target in '$cc' is not MinGW GNU"
+                    ;;
+            esac
+            cc="$cc --target=x86_64-w64-windows-gnu"
+            predefs=$($cc -dM -E -x c /dev/null 2>/dev/null) ||
+                die "'$cc' failed to preprocess C source"
+            ;;
+    esac
+fi
+
+case "$predefs" in
+    *"#define __MINGW32__ "*|*"#define __MINGW64__ "*)
+        target_os=MINGW_NT
+        ;;
+    *"#define __linux__ "*)
+        target_os=LINUX
+        ;;
+    *"#define __APPLE__ "*)
+        target_os=Darwin
+        ;;
+    *"#define _WIN32 "*|*"#define _WIN64 "*)
+        die "Windows compiler '$cc' is not a MinGW GNU toolchain"
+        ;;
+    *)
+        die "cannot determine target OS for '$cc'"
+        ;;
+esac
+
+# A configure run should prove that the selected command can build a program,
+# not just preprocess. Keep the probe in a temporary directory.
+tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/cansi-configure.XXXXXX") ||
+    die "mktemp failed"
+trap 'rm -rf "$tmpdir"' EXIT HUP INT TERM
+cat > "$tmpdir/conftest.c" <<'EOF'
+int main(void)
+{
+    return 0;
+}
+EOF
+if ! $cc "$tmpdir/conftest.c" -o "$tmpdir/conftest$exe_suffix" \
+    >"$tmpdir/compile.log" 2>&1; then
+    cat "$tmpdir/compile.log" >&2
+    die "'$cc' failed to compile and link a C program"
+fi
+
+cat > "$config_mak" <<EOF
+# Automatically generated by configure - do not modify
+CC = $cc
+TARGET_OS = $target_os
+HOST_OS = $host_os
+EOF
+
+printf 'C compiler          %s (%s)\n' "$cc" "$cc_family"
+printf 'Target OS           %s\n' "$target_os"
+printf 'Host OS             %s\n' "$host_os"
+printf 'Created             %s\n' "$config_mak"
