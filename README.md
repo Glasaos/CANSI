@@ -74,12 +74,13 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 
 - 以Windows64位操作系统为例
 - 准备windows10/11的计算机
-- 准备好make,gcc
-- 在cmd或者powershell或者gitbash中，在Makefile文件的目录下运行以下命令
-- make
+- 准备好make,gcc（推荐使用Mingw64环境，但是clang和msvc也可以使用）,一个bash环境
+- 在bash环境中，在Makefile文件的目录下运行以下命令
+-./configure (总之就是运行sh脚本，用（sh configure) 也可以试试)
+- make all
 - ./show.exe 即可运行演示程序(注意,在cmd中要使用.\show.exe,在gitbash中只能使用./show.exe,具体实现看情况)
 - make clean 可以清理编译产物
-- 未来可能会提供演示文件的二进制版本
+- libcansi.a在build文件夹，有需要可以直接静态链接
 
 ### 代码拷贝出处/copying the source
 
@@ -87,7 +88,7 @@ cANSI中的函数几乎没有第三方库的依赖(除了Windows.h)，你可以�
 
 #### Makefile
 
-**NOTE:** 该方案目前仅完全支持Windows10/11平台，其他Linux操作系统可尝试，目前在Debian13xfce成功部署
+**NOTE:** 该方案目前已经支持Windows和部分Linux系统，Mac理论上可以使用，但是仍然在开发阶段，可能会出现不稳定的情况，如果有没有适配的编译器可以发送问题。
 
 ### Data Structure
 
