@@ -79,7 +79,7 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 - 准备windows10/11的计算机
 - 准备好make,gcc（推荐使用Mingw64环境，但是clang和msvc也可以使用）,一个bash环境
 - 在bash环境中，在Makefile文件的目录下运行以下命令
--./configure (总之就是运行sh脚本，用（sh configure) 也可以试试)
+- ./configure (总之就是运行sh脚本，用（sh configure) 也可以试试)
 - make all
 - ./show.exe 即可运行演示程序(注意,在cmd中要使用.\show.exe,在gitbash中只能使用./show.exe,具体实现看情况)
 - make clean 可以清理编译产物
