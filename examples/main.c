@@ -55,7 +55,7 @@ int main(void){
     fputs(CLEAR_ALL,stdout);
     hsv_show();
     fputs(CLEAR_ALL,stdout);
-
+    fputs(RESET_ALL, stdout); // 重置颜色
 
     return EXIT_SUCCESS;
 }
