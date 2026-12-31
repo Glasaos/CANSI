@@ -84,11 +84,11 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 
 ### 代码拷贝出处/copying the source
 
-cANSI中的函数几乎没有第三方库的依赖(除了Windows.h)，你可以直接拷贝cANSI.h和cANSI.c的函数在经过简单的修改后使用
+cANSI中的函数几乎没有第三方库的依赖(除了Windows.h在winnt中是必须的，且是在main.c演示程序而非库本身)，你可以直接拷贝大部分的函文件在经过简单的修改后直接使用
 
 #### Makefile
 
-**NOTE:** 该方案目前已经支持Windows和部分Linux系统，Mac理论上可以使用，但是仍然在开发阶段，可能会出现不稳定的情况，如果有没有适配的编译器可以发送问题。
+**NOTE:** 该方案目前已经支持Windows和部分Linux系统，Mac理论上可以使用，但是仍然在开发阶段，可能会出现不稳定的情况，跨平台依赖configsre，你也可以手动创建config.mak文件，如果有没有适配的编译器可以发送问题。
 
 ### Data Structure
 
