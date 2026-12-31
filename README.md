@@ -57,15 +57,16 @@ cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并�
 为了给予用户更好的兼容性,演示代码完全符合ISO/IEC 9899: 1999,并没有使用任何的gcc的拓展功能
 
 ### 快速入门/ABC
-
+- 你最好拥有最基础的c(cpp)语言基础以及简单的编译器使用基础
 - 打开你的文本编辑器
 - 编写一个经典的Hello world！文件
-- 记得#include cANSI.h和windows.h
+- 记得#include cANSI.h和windows.h(如果你是Windows操作系统)
 - 在printf函数前调用init_ansi_support函数初始化,成功了函数会返回1，反之是0，所以记得判断布尔值
 - 如果返回0,试试使用第三方终端模拟器
 - 然后将经典的printf("Hello world!");改为printf("%sHello world%s",ST_RED,RESET_ALL);
-- 担心中文编码问题也可以顺便使用setUTF函数,加上printf("%s比赤色更鲜红的梦%s",ST_RED,RESET_ALL);验证
-- 编译的时候记得将cANSI.c编译为目标文件
+- 担心中文编码问题也可以顺便使用setUTF函数,加上printf("%s比赤色更鲜红的梦%s",ST_RED,RESET_ALL);
+- 他们本质上仍然是字符串,自己使用的时候推荐使用fputs函数
+- 编译的时候记得将cANSI.c提前编译为目标文件
 - 通过编译后你就会惊喜的发现,Hello world以前景色为红色的状态被打印了出来
 - 至此,你就完成了最简单的彩色终端程序的编写
 - 我(Glasaos)仍然建议你将README.md全部至少看一遍
