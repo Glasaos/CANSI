@@ -132,8 +132,8 @@ static void sleep_ms(unsigned long ms)
 #include <time.h>
     struct timespec req;
     req.tv_sec = 0;
-    req.tv_nsev  = ns;
-    nanosleep(ts,NULL);
+    req.tv_nsec  = ns;
+    nanosleep(req,NULL);
 #endif
 }
 
