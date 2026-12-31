@@ -26,7 +26,7 @@ BUILD			= build
 EXAMPLES		= examples
 LIBA			= libcansi.a
 LIB				= -L./build  -lcansi 
-
+LIBD			= -L./build  -lcansid
 DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wundef -Wfloat-equal -Wuninitialized -Wswitch-default -Wswitch-enum -Wnull-dereference -Wshift-overflow -std=iso9899:1999 -D_DEFAULT_SOURCE 
 #-fanalyzer -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wjump-misses-init 
 LIBAD			= libcansid.a
@@ -83,7 +83,7 @@ $(BUILD)/color_format.o:$(src2) | build
 
 #Debug
 show_d:$(BUILD)/cANSI_d.o $(BUILD)/main_d.o $(BUILD)/color_format_d.o $(BUILD)/$(LIBAD)
-	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main_d.o $(LIBAD) -o show_d
+	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main_d.o $(LIBD) -o show_d
 
 $(BUILD)/$(LIBAD):$(BUILD)/color_format_d.o $(BUILD)/cANSI_d.o | build
 	ar rcs $(BUILD)/$(LIBAD) $(BUILD)/color_format_d.o $(BUILD)/cANSI_d.o
@@ -110,26 +110,32 @@ ifneq ($(findstring clang,$(CC)),)
     endif
     ifeq ($(HOST_OS),LINUX)
     	LIB    += -lm
+		LIBD    += -lm
     endif
     ifeq ($(HOST_OS),MAC)
         LIB    += -lm
+		LIBD    += -lm
     endif
 else ifneq ($(findstring gcc,$(CC)),)
     DEBUG_CFLAGS += -fanalyzer -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wjump-misses-init 
     CFLAGS += -pedantic-errors
     ifeq ($(HOST_OS),LINUX)
         LIB    += -lm
+		LIBD    += -lm
     endif
     ifeq ($(HOST_OS),MAC)
         LIB    += -lm
+		LIBD    += -lm
     endif
 else ifneq ($(findstring tcc,$(CC)),)
     CFLAGS = -Wall -Wextra -O2 -std=iso9899:1999 -D_DEFAULT_SOURCE	
     ifeq ($(HOST_OS),LINUX)
         LIB    += -lm
+		LIBD    += -lm
     endif
     ifeq ($(HOST_OS),MAC)
         LIB    += -lm
+		LIBD    += -lm
     endif
 endif
 
