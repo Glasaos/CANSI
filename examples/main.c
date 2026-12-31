@@ -123,16 +123,16 @@ static void fg_rgb_show(void){
 #define FULL_BLOCK "\u2588"
 #define UPPER_HALF_BLOCK "\u2580"
 
-static void sleep_ms(unsigned long ms)
+static void sleep_ms(long ms)
 {
 #ifdef _WIN32
     Sleep((DWORD)(ms));
 #else
-    long ns = ms/(unsigned long)(1000000);
+    long ns = ms/1000000;
 #include <time.h>
     struct timespec req;
     req.tv_sec = 0;
-    req.tv_nsec  = ns;
+    req.tv_nsec  = (long)ns;
     nanosleep(&req,NULL);
 #endif
 }
