@@ -26,8 +26,8 @@ BUILD			= build
 EXAMPLES		= examples
 LIBA			= libcansi.a
 
-DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wundef -Wfloat-equal -Wuninitialized -Wswitch-default -Wswitch-enum -Wjump-misses-init -Wnull-dereference -Wshift-overflow -std=iso9899:1999 -D_DEFAULT_SOURCE 
-#-fanalyzer -Wlogical-op -Wduplicated-cond -Wduplicated-branches
+DEBUG_CFLAGS	= -ggdb -O0 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wundef -Wfloat-equal -Wuninitialized -Wswitch-default -Wswitch-enum -Wnull-dereference -Wshift-overflow -std=iso9899:1999 -D_DEFAULT_SOURCE 
+#-fanalyzer -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wjump-misses-init 
 LIBAD			= libcansid.a
 
 ifeq ($(HOST_OS),WINNT)
@@ -105,5 +105,5 @@ ifneq ($(findstring clang,$(CC)),)
         endif
     endif
 else ifneq ($(findstring gcc,$(CC)),)
-    DEBUG_CFLAGS += -fanalyzer -Wlogical-op -Wduplicated-cond -Wduplicated-branches
+    DEBUG_CFLAGS += -fanalyzer -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wjump-misses-init 
 endif
