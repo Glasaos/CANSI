@@ -1,4 +1,4 @@
-8# cANSI
+# cANSI
 
 Copyright © 2026 Glasaos
 
