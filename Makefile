@@ -99,35 +99,37 @@ $(BUILD):
 	mkdir -p build
 
 
+
 ifneq ($(findstring clang,$(CC)),)
     ifeq ($(TARGET_OS),MINGW_NT)
         ifeq ($(findstring --target=,$(CC)),)
             override CC += --target=x86_64-w64-windows-gnu 
-			CFLAGS += -pedantic-errors
-			
+            CFLAGS += -pedantic-errors
+            
         endif
     endif
-	ifeq ($(HOST_OS),LINUX)
-		LIB    += -lm
-	endif
-	ifeq ($(HOST_OS),MAC)
-		LIB    += -lm
-	endif
+    ifeq ($(HOST_OS),LINUX)
+    	LIB    += -lm
+    endif
+    ifeq ($(HOST_OS),MAC)
+        LIB    += -lm
+    endif
 else ifneq ($(findstring gcc,$(CC)),)
     DEBUG_CFLAGS += -fanalyzer -Wlogical-op -Wduplicated-cond -Wduplicated-branches -Wjump-misses-init 
-	CFLAGS += -pedantic-errors
-	ifeq ($(HOST_OS),LINUX)
-		LIB    += -lm
-	endif
-	ifeq ($(HOST_OS),MAC)
-		LIB    += -lm
-	endif
+    CFLAGS += -pedantic-errors
+    ifeq ($(HOST_OS),LINUX)
+        LIB    += -lm
+    endif
+    ifeq ($(HOST_OS),MAC)
+        LIB    += -lm
+    endif
 else ifneq ($(findstring tcc,$(CC)),)
-	CFLAGS = -Wall -Wextra -O2 -std=iso9899:1999 -D_DEFAULT_SOURCE	
-	ifeq ($(HOST_OS),LINUX)
-		LIB    += -lm
-	endif
-	ifeq ($(HOST_OS),MAC)
-		LIB    += -lm
-	endif
+    CFLAGS = -Wall -Wextra -O2 -std=iso9899:1999 -D_DEFAULT_SOURCE	
+    ifeq ($(HOST_OS),LINUX)
+        LIB    += -lm
+    endif
+    ifeq ($(HOST_OS),MAC)
+        LIB    += -lm
+    endif
 endif
+
