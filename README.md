@@ -13,8 +13,9 @@ C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 │  .editorconfig
 │  .gitignore
 │  LICENSE
-│  Makefile//测试文件构建脚本
+│  Makefile//构建脚本
 │  README.md
+│  configure//构建脚本
 │
 ├─examples
 │      main.c//展示与测试文件
@@ -32,24 +33,23 @@ C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 
 ## 特性/Characteristics
 
-- **低依赖**：只要 C99 编译器和 Windows 控制台
+- **低依赖**：只要 C99 编译器和 支持彩色的 控制台
 - **三模式**: 支持 标准,256色 和RGB 真彩色的前景色和背景色支持(取决于你的终端支持)
 - **双实现**: 字符串的拼接提供了宏定义和函数两种
 - **控制实现**: 支持更加灵活的终端字符控制
-- **调色盘转换**: 提供了hsv->rgb的函数
+- **调色盘转换**: 提供了大量色彩格式转换的函数
 
 ## 许可/License
 
-详情参考LICENSE
+详情参考[LICENSE](LICENSE)
 
 ## 用法/Usage
 
 ### Welcome to cANSI
 
-cANSI 允许你使用更加方便的方式控制Windows控制台的ANSI转义
+cANSI 允许你使用更加方便的方式控制控制台的ANSI转义
 
-这就像是Win32提供的类似SetConsoleTextAttribute函数,依托于ANSI标准,使得cANSI更加现代且未来有低成本移植到其他平台的基础
-
+在Windows平台，这就像是Win32提供的类似SetConsoleTextAttribute函数,依托于ANSI标准,使得cANSI完全有能力进行跨平台的开发
 cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并提供给调用者
 
 为了给予色彩方面的更多支持,cANSI提供了HSV(HSB)-> sRGB,sRGB -> HSV(HSB),sRGB -> XYZ,XYZ -> LAB的函数(未来会把他们的更多逆运算补上）,如果有更多的色彩支持的需求请尽管提出。
