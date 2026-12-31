@@ -1,4 +1,4 @@
-# cANSI
+8# cANSI
 
 Copyright © 2026 Glasaos
 
@@ -52,7 +52,7 @@ cANSI 允许你使用更加方便的方式控制Windows控制台的ANSI转义
 
 cANSI像是一个转义字符的字典,可以轻松的处理ANSI转义字符并提供给调用者
 
-为了给予色彩方面的更多支持,cANSI提供了HSV->RGB的函数
+为了给予色彩方面的更多支持,cANSI提供了HSV(HSB)-> sRGB,sRGB -> HSV(HSB),sRGB -> XYZ,XYZ -> LAB的函数(未来会把他们的更多逆运算补上）,如果有更多的色彩支持的需求请尽管提出。
 
 为了给予用户更好的兼容性,演示代码完全符合ISO/IEC 9899: 1999,并没有使用任何的gcc的拓展功能
 
