@@ -130,10 +130,9 @@ static void sleep_ms(unsigned long ms)
 #else
     long ns = ms/1000000;
 #include <time.h>
-    struct timespec ts = {
-        .tv_sec = 0;
-        .tv_nsec = ns;
-    }
+    struct timespec req;
+    req.tv_sec = 0;
+    req.tv_nsev  = ns;
     nanosleep(ts,NULL);
 #endif
 }
