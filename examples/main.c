@@ -168,7 +168,7 @@ static void hsv_show(void){
         ++hsv.h;
         fputs(CURSOR_RESTORE,stdout);
         //fflush(stdout);
-        sleep_ms(100000);
+        sleep_ms(100);
     }
     fputs(RESET_ALL, stdout); // 重置颜色
     
