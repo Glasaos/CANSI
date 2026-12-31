@@ -126,15 +126,15 @@ static void fg_rgb_show(void){
 static void sleep_ms(unsigned long ms)
 {
 #ifdef _WIN32
-    Sleep((DWORD)ms);
+    Sleep((DWORD)(ms));
 #else
-#include <errno.h>
-    struct timespec ts;
-    ts.tv_sec = (time_t)(ms / 1000);
-    ts.tv_nsec = (long)(ms % 1000) * 1000000L;
-
-    while (nanosleep(&ts, &ts) == -1 && errno == EINTR) {
+    long ns = ms/1000000;
+#include <time.h>
+    struct timespec ts = {
+        .tv_sec = 0;
+        .tv_nsec = ns;
     }
+    nanosleep(ts,NULL);
 #endif
 }
 
