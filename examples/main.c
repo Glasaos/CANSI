@@ -128,7 +128,7 @@ static void sleep_ms(unsigned long ms)
 #ifdef _WIN32
     Sleep((DWORD)(ms));
 #else
-    long ns = ms/1000000;
+    long ns = ms/(unsigned long)(1000000);
 #include <time.h>
     struct timespec req;
     req.tv_sec = 0;
@@ -168,7 +168,7 @@ static void hsv_show(void){
         ++hsv.h;
         fputs(CURSOR_RESTORE,stdout);
         //fflush(stdout);
-        sleep_ms(100);
+        sleep_ms(16);
     }
     fputs(RESET_ALL, stdout); // 重置颜色
     
