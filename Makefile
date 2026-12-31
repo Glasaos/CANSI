@@ -68,7 +68,7 @@ clean:$(BUILD)
 
 
 show:$(BUILD)/cANSI.o $(BUILD)/main.o $(BUILD)/color_format.o $(BUILD)/$(LIBA)
-	$(CC) $(CFLAGS) $(BUILD)/main.o  $(LIB)  -o show
+	$(CC) $(CFLAGS) $(BUILD)/main.o $(LIB) -o show
 
 $(BUILD)/$(LIBA):$(BUILD)/color_format.o $(BUILD)/cANSI.o | build
 	ar rcs $(BUILD)/$(LIBA) $(BUILD)/color_format.o $(BUILD)/cANSI.o
@@ -83,7 +83,7 @@ $(BUILD)/color_format.o:$(src2) | build
 
 #Debug
 show_d:$(BUILD)/cANSI_d.o $(BUILD)/main_d.o $(BUILD)/color_format_d.o $(BUILD)/$(LIBAD)
-	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main_d.o $(LIB)  -o show_d
+	$(CC) $(DEBUG_CFLAGS) $(BUILD)/main_d.o $(LIB) -o show_d
 
 $(BUILD)/$(LIBAD):$(BUILD)/color_format_d.o $(BUILD)/cANSI_d.o | build
 	ar rcs $(BUILD)/$(LIBAD) $(BUILD)/color_format_d.o $(BUILD)/cANSI_d.o
