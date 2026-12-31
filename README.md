@@ -7,6 +7,8 @@ See [LICENSE](./LICENSE) for details.
 
 C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 
+⚠️注意：README.md可能存在滞后性
+
 ## 目录/Table of contents
 
 ```text
@@ -41,7 +43,7 @@ C99 编写的超轻量级彩色字符库,基于ANSI/VT100。
 
 ## 许可/License
 
-详情参考[LICENSE](LICENSE)
+详情参考[LICENSE](./LICENSE)
 
 ## 用法/Usage
 
@@ -89,7 +91,7 @@ cANSI中的函数几乎没有第三方库的依赖(除了Windows.h在winnt中是
 
 #### Makefile
 
-**NOTE:** 该方案目前已经支持Windows和部分Linux系统，Mac理论上可以使用，但是仍然在开发阶段，可能会出现不稳定的情况，跨平台依赖configure，你也可以手动创建config.mak文件，如果有没有适配的编译器可以发送问题。
+**NOTE:** 该方案目前已经支持Windows和部分Linux系统，Mac理论上可以使用，但是仍然在开发阶段，可能会出现不稳定的情况，跨平台依赖configure，如果有没有适配的编译器可以发送问题，你也可以手动创建config.mak文件进行应急操作。
 
 ### Data Structure
 
