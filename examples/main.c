@@ -133,7 +133,7 @@ static void sleep_ms(unsigned long ms)
     struct timespec req;
     req.tv_sec = 0;
     req.tv_nsec  = ns;
-    nanosleep(req,NULL);
+    nanosleep(&req,NULL);
 #endif
 }
 
