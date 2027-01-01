@@ -128,7 +128,7 @@ static void sleep_ms(long ms)
 #ifdef _WIN32
     Sleep((DWORD)(ms));
 #else
-    long ns = ms/1000000;
+    long ns = ms * 1000000L;
 #include <time.h>
     struct timespec req;
     req.tv_sec = 0;
@@ -137,42 +137,79 @@ static void sleep_ms(long ms)
 #endif
 }
 
-static void hsv_show(void){
-    hsv_t hsv = {0,0,100};
-    srgb_t rgb_st = {0,0,0};
-    srgb_t rgb_bg = {0,0,0};
-
-    fputs(CURSOR_HOME,stdout);
-    fputs(CURSOR_SAVE,stdout);
-    fputs(CURSOR_HIDE,stdout);
-    for(int i = 0;i <360;++i){
-        for(int j = 0;j<(HEIGHT);++j){
-            for(int k = 0;k<(WIDTH);++k){
-                rgb_st = hsv_to_srgb(hsv); 
-                --hsv.v;
-                rgb_bg = hsv_to_srgb(hsv);               
-                fputs(fg_rgb(rgb_st).str,stdout);
-                fputs(bg_rgb(rgb_bg).str,stdout);
-                ++hsv.v;
-                fputs(UPPER_HALF_BLOCK,stdout);
-                
-                ++hsv.s; 
-            }
-            hsv.s = 0;
-            hsv.v-=2;            
-            putchar('\n');
-            fputs(RESET_ALL,stdout);
-        }
-        hsv.s = 0;
-        hsv.v = 100;
-        ++hsv.h;
-        fputs(CURSOR_RESTORE,stdout);
-        fflush(stdout);
-        //sleep_ms(16);
+static void hsv_show(void){ 
+    size_t width_len = (3 + 19 + 19) * WIDTH+4+1; 
+    //(前景色19+背景色19+UPPER_HALF_BLOCK3)*WIDTH+RESET_ALL4+\n1
+    size_t map_len =  width_len * HEIGHT + 1;
+    char *map;
+    map = (char*)malloc(map_len*sizeof(map[0]));
+    if(map == NULL){
+        fprintf(stderr, "Memory allocation failed\n");
+        exit(EXIT_FAILURE);
     }
-    fputs(RESET_ALL, stdout); // 重置颜色
-    
+    map[map_len-1] = '\0';
+    //每个像素点需要一个3字节的UPPER_HALF_BLOCK,分别19字节的前景色和背景色,最后一个是\0
+    //每行倒数第二是RESET_ALL(4字节),每行最后一个是\n                                             1
 
+    //首先,UPPER_HALF_BLOCK是固定位置，不变，先初始化
+    //这里不能用"\u2588"，直接0xE2,0x96,0x80
+    //初始化UPPER_HALF_BLOCK
+    size_t p = 0;
+    for(size_t i = 0;i<HEIGHT;++i){//高度
+        for(size_t j = 0;j<WIDTH;++j){//宽度   
+        p = (width_len * i )+ j*(19+19+3)+(19+19); // 每一个UPPER_HALF_BLOCK的起始位置
+        map[p] = (char)0xE2;
+        map[p+1] = (char)0x96;
+        map[p+2] = (char)0x80;
+        }
+        map[(width_len * i)+width_len-5] = RESET_ALL[0]; //初始化RESET_ALL
+        map[(width_len * i)+width_len-4] = RESET_ALL[1];
+        map[(width_len * i)+width_len-3] = RESET_ALL[2];
+        map[(width_len * i)+width_len-2] = RESET_ALL[3];
+        map[(width_len * i)+width_len-1] = '\n';  //初始化'\n'
+    }
+
+    hsv_t hsv = {0,0,100};
+    srgb_t rgb_fg = {0,0,0};
+    srgb_t rgb_bg = {0,0,0};
+//i是色相,0~360
+//j是高度,0~HEIGHT
+//k是宽度,0~WIDTH
+//l是前景色字符串的索引,0~19
+//m是背景色字符串的索引,0~19
+    for(size_t i = 0;i<360;++i){
+        hsv.h = (uint16_t)i;
+        hsv.v = 100;
+        for(size_t j = 0;j<HEIGHT;++j){
+            hsv.s = 0;
+            for(size_t k = 0;k<WIDTH;++k){
+                rgb_fg = hsv_to_srgb(hsv);
+                ansi_24_t fg_rgb_str = fg_rgb(rgb_fg);
+                --hsv.v;
+                rgb_bg = hsv_to_srgb(hsv);
+                ansi_24_t bg_rgb_str = bg_rgb(rgb_bg);
+                ++hsv.v;
+                //写入数组
+                size_t base = width_len * j + k * (19 + 19 + 3);
+                for(size_t l = 0;fg_rgb_str.str[l]!='\0';++l){
+                    map[base + l] = fg_rgb_str.str[l];
+                }
+                for(size_t m = 0;bg_rgb_str.str[m]!='\0';++m){
+                    map[base + 19 + m] = bg_rgb_str.str[m];
+                }
+                ++hsv.s;
+
+            }
+            hsv.v-=2;
+
+        } 
+        fputs(CURSOR_HOME, stdout);
+        fputs(map, stdout);
+        fflush(stdout);
+        sleep_ms(16);
+    }
+   
+     free(map);
 }   
 
 

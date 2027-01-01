@@ -4,9 +4,9 @@
 
 //最常用的rgb颜色编码,IEC 61966-2-1:1999规范
 typedef struct {
-    uint8_t r;//0x00~0xFF
-    uint8_t g;//0x00~0xFF
-    uint8_t b;//0x00~0xFF
+    uint8_t r;//0x00~0xFF,红色
+    uint8_t g;//0x00~0xFF,绿色
+    uint8_t b;//0x00~0xFF,蓝色
     //int8_t a;//阿尔法通道,定义域-0x80~0x7F内自定义(目前没必要:wq)
 }srgb_t;
 
@@ -19,15 +19,15 @@ typedef struct {
 
 //HSV颜色空间结构体
 typedef struct {
-    uint16_t h;//0~360
-    uint8_t s;//0~100
-    uint8_t v;//0~100
+    uint16_t h;//0~360,色相
+    uint8_t s;//0~100,饱和度
+    uint8_t v;//0~100,明度
 } hsv_t;
 //HSV颜色空间结构体别名
 typedef struct {
-    uint16_t h;//0~360
-    uint8_t s;//0~100
-    uint8_t b;//0~100
+    uint16_t h;//0~360,色相
+    uint8_t s;//0~100,饱和度
+    uint8_t b;//0~100,明度
 } hsb_t;
 
 typedef struct {
