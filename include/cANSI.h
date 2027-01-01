@@ -88,7 +88,7 @@ typedef struct{
  *
  */
 
-
+//为了使用不同的协议而使用两套api
 
  /* 前景 256 色 */
 ansi_12_t fg_256(int color);
