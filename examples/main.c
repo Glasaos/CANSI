@@ -136,7 +136,7 @@ static void sleep_ms(long ms)
     nanosleep(&req,NULL);
 #endif
 }
-
+//它将来是paint.c.disabled的原型
 static void hsv_show(void){ 
     size_t width_len = (3 + 19 + 19) * WIDTH+4+1; 
     //(前景色19+背景色19+UPPER_HALF_BLOCK3)*WIDTH+RESET_ALL4+\n1
@@ -172,9 +172,9 @@ static void hsv_show(void){
     hsv_t hsv = {0,0,100};
     srgb_t rgb_fg = {0,0,0};
     srgb_t rgb_bg = {0,0,0};
-//i是色相,0~360
-//j是高度,0~HEIGHT
-//k是宽度,0~WIDTH
+//i是色相,0~360,也是每1帧
+//j是高度,0~HEIGHT,同样跟明度绑定
+//k是宽度,0~WIDTH,循环每一个像素点,跟饱和度绑定
 //l是前景色字符串的索引,0~19
 //m是背景色字符串的索引,0~19
     for(size_t i = 0;i<360;++i){
@@ -189,6 +189,7 @@ static void hsv_show(void){
                 rgb_bg = hsv_to_srgb(hsv);
                 ansi_24_t bg_rgb_str = bg_rgb(rgb_bg);
                 ++hsv.v;
+
                 //写入数组
                 size_t base = width_len * j + k * (19 + 19 + 3);
                 for(size_t l = 0;fg_rgb_str.str[l]!='\0';++l){
